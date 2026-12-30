@@ -190,8 +190,24 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .modal .close{position:absolute;top:10px;right:10px}
 @media (max-width:640px){.modal{grid-template-columns:1fr;padding:20px}.modal .big{max-width:280px;margin:0 auto}}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;transition:.2s;z-index:90;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(24px);width:min(420px,calc(100% - 24px));background:var(--ink);color:#fff;padding:12px 12px 12px 14px;border-radius:14px;font-size:15px;opacity:0;visibility:hidden;transition:.25s;z-index:90;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%)}
+.toast img{width:38px;aspect-ratio:63/88;border-radius:3px;object-fit:cover;flex:none;background:#333}
+.toast .t-txt{flex:1;line-height:1.3}
+.toast .t-txt small{display:block;color:#bdbab2;font-size:13px}
+.toast button{flex:none;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;min-height:40px}
+.card-add.done{background:var(--accent);color:var(--accent-ink)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cart-btn.bump{animation:bump .45s ease}
+.files{margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
+.files h3{margin:0 0 4px;font-size:18px}
+.file{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0}
+.file img{width:44px;aspect-ratio:63/88;border-radius:3px;object-fit:cover;background:var(--muted)}
+.file-name{font-weight:600;font-size:15px;line-height:1.25}
+.q{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.q::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
+.q.ok::before{background:#1d8a52}.q.media::before{background:#d29a00}.q.baixa::before,.q.erro::before{background:#c0392b}
+.file .btn{padding:8px 14px;min-height:40px;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -288,7 +304,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <footer>
   <div class="wrap">
     <div class="logo">TREVO</div>
-    <button class="admin-link" id="openAdmin">Painel do dono (preços)</button>
+    <button class="admin-link" id="openAdmin">Painel do dono (preços e imagens)</button>
     <p class="disc">Proxies não oficiais, com verso personalizado, para teste e jogo casual. Não válidos em torneios oficiais. Sem afiliação com Bandai, The Pokémon Company, Wizards of the Coast ou Riot Games. Imagens das cartas carregadas de bases públicas da comunidade (Scryfall, TCGdex, OPTCG API, Riftcodex).</p>
   </div>
 </footer>
@@ -342,11 +358,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <button class="btn solid" type="submit">Salvar</button>
         <button class="btn" type="button" id="resetAdmin" style="border-color:transparent">Voltar ao padrão</button>
       </div>
+      <div class="files">
+        <h3>Imagens pra impressão</h3>
+        <p class="hint" style="margin:0 0 8px">As cartas que estão no carrinho agora, na maior resolução que a fonte oferece. Ideal: 745 x 1040 px (300 dpi).</p>
+        <div id="fileList"></div>
+      </div>
     </form>
   </div>
 </dialog>
 
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
@@ -573,9 +594,25 @@ function qualidade(it){
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), 1800);
+function toast(msg, opts={}){
+  const t = $('#toast');
+  t.innerHTML = `${opts.img ? `<img src="${esc(opts.img)}" alt="">` : ''}
+    <div class="t-txt">${esc(msg)}${opts.sub ? `<small>${esc(opts.sub)}</small>` : ''}</div>
+    ${opts.cart ? `<button type="button" id="toastCart">Ver carrinho</button>` : ''}`;
+  t.classList.add('show');
+  const b = $('#toastCart'); if (b) b.onclick = () => { t.classList.remove('show'); openCart(); };
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), opts.cart ? 3500 : 2000);
+}
+/* aviso de "foi pro carrinho": toast + contador pulando + botão confirmado */
+function avisoCarrinho(nome, qty, img, botao){
+  const n = Cart.nProxies(), livres = n ? folhas(n)*CONFIG.cartasPorFolha - n : 0;
+  const sub = img !== undefined && n ? (livres ? `Cabem mais ${livres} na folha atual` : 'Folha completa') : `${Cart.count()} itens no carrinho`;
+  toast(`${qty > 1 ? qty+'x ' : ''}${nome} foi pro carrinho`, { img, sub, cart:true });
+  const cb = $('#openCart'); cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
+  if (botao){
+    const txt = botao.textContent; botao.textContent = '✓ Adicionado'; botao.classList.add('done');
+    setTimeout(() => { if (botao.isConnected){ botao.textContent = txt; botao.classList.remove('done'); } }, 1400);
+  }
 }
 
 function lineHTML(i){
@@ -740,7 +777,13 @@ function renderResults(){
 }
 
 function refreshBadges(){
-  if (state.cards.length) renderResults();
+  document.querySelectorAll('#results .card').forEach(el => {
+    const c = state.cards.find(x => x.id === el.dataset.id); if (!c) return;
+    const q = Cart.qtyOf(proxyKey(state.game, c)), btn = el.querySelector('.card-img');
+    let b = btn.querySelector('.card-qty');
+    if (q){ if (!b){ b = document.createElement('span'); b.className = 'card-qty'; btn.appendChild(b); } b.textContent = q; }
+    else if (b) b.remove();
+  });
 }
 
 async function runSearch(append=false){
@@ -771,7 +814,7 @@ $('#results').addEventListener('click', e => {
   const open = e.target.closest('[data-open]');
   if (add){
     const c = state.cards.find(x => x.id === add.dataset.add);
-    if (c){ addProxy(state.game, c); toast(`${c.name} adicionada`); }
+    if (c){ addProxy(state.game, c); avisoCarrinho(c.name, 1, c.img, document.querySelector(`[data-add="${CSS.escape(c.id)}"]`)); }
   } else if (open){
     const c = state.cards.find(x => x.id === open.dataset.open);
     if (c) openModal(c);
@@ -800,7 +843,7 @@ function openModal(c){
       </div>`;
     $('#mDec').onclick = () => { qty = Math.max(1, qty-1); draw(); };
     $('#mInc').onclick = () => { qty++; draw(); };
-    $('#mAdd').onclick = () => { addProxy(state.game, c, qty); toast(`${qty}x ${c.name} adicionada`); modal.close(); };
+    $('#mAdd').onclick = () => { addProxy(state.game, c, qty); modal.close(); avisoCarrinho(c.name, qty, c.img); };
   };
   draw();
   modal.showModal();
@@ -844,7 +887,7 @@ $('#importList').onclick = async () => {
   $('#pasteReport').innerHTML =
     `<strong>${ok} proxies de ${esc(adapter.label)} adicionadas ao carrinho.</strong>` +
     (notFound.length ? `<div style="margin-top:8px">Não encontrei:</div><ul>${notFound.map(n=>`<li>${n.qty}x ${esc(n.name)}</li>`).join('')}</ul>` : '');
-  if (ok) toast(`${ok} proxies adicionadas`);
+  if (ok) avisoCarrinho(`${ok} proxies`, 1);
 };
 
 /* link da ferramenta */
@@ -880,7 +923,7 @@ $('#grid3d').addEventListener('click', e => {
   const p = PRODUTOS_3D.find(x => x.id === b.dataset.add3d);
   const variant = $('#v-'+p.id).value;
   Cart.add({ key: '3d:'+p.id+':'+variant, type:'3d', name: p.name, variant, price: p.price });
-  toast(`${p.name} adicionado`);
+  avisoCarrinho(p.name, 1, undefined, b);
 });
 
 /* painel do dono */
@@ -891,7 +934,46 @@ function adminPreview(){
   const ex = n => `${n} cartas = ${Math.ceil(n/per)} folha(s) = ${CONFIG.moeda(Math.ceil(n/per)*p)}`;
   $('#cfgPreview').innerHTML = `Simulação:<br>${ex(per)}<br>${ex(per+1)}<br>${ex(50)}`;
 }
+function renderFiles(){
+  const px = Cart.proxies(), box = $('#fileList');
+  if (!px.length){ box.innerHTML = `<p class="hint" style="margin:8px 0 0">Carrinho sem proxies. Adicione algumas cartas e volte aqui.</p>`; return; }
+  box.innerHTML = px.map(i => {
+    const q = qualidade(i);
+    return `<div class="file">
+      <img src="${esc(i.img)}" alt="">
+      <div><div class="file-name">${esc(i.name)}</div><span class="q ${q.nivel === '?' ? '' : q.nivel}">${esc(q.texto)}</span></div>
+      <button class="btn" type="button" data-dl="${esc(i.key)}">Baixar</button>
+    </div>`;
+  }).join('') + (px.length > 1 ? `<div class="paste-actions"><button class="btn" type="button" id="dlAll">Baixar todas (${px.length})</button></div>` : '');
+}
+function nomeArquivo(i){
+  const ext = (i.printUrl.split('?')[0].match(/\.(png|jpe?g|webp)$/i) || [,'png'])[1];
+  return `${i.qty}x ${i.name} ${i.code || ''}`.replace(/[^\w\s.-]/g,'').replace(/\s+/g,' ').trim() + '.' + ext;
+}
+async function baixar(i){
+  try {
+    const r = await fetch(i.printUrl); if (!r.ok) throw 0;
+    const url = URL.createObjectURL(await r.blob());
+    const a = Object.assign(document.createElement('a'), { href:url, download:nomeArquivo(i) });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  } catch(e){
+    window.open(i.printUrl, '_blank', 'noopener'); // a fonte não deixa baixar direto: abre a imagem pra salvar
+  }
+}
+$('#fileList').addEventListener('click', async e => {
+  const b = e.target.closest('[data-dl]');
+  if (b){ const i = Cart.find(b.dataset.dl); if (i) baixar(i); return; }
+  if (e.target.id === 'dlAll'){
+    for (const i of Cart.proxies()){ await baixar(i); await sleep(400); }
+  }
+});
+function abrirPainel(){
+  $('#openAdmin').click();
+}
 $('#openAdmin').onclick = () => {
+  Cart.proxies().forEach(i => { if (!i.res) medirImagem(i.key).then(renderFiles); });
+  renderFiles();
   $('#cfgPreco').value = CONFIG.precoFolha;
   $('#cfgPorFolha').value = CONFIG.cartasPorFolha;
   $('#cfgWhats').value = CONFIG.whatsapp;
@@ -914,6 +996,7 @@ $('#resetAdmin').onclick = () => { try { localStorage.removeItem('trevo-config')
 /* início */
 Cart.load(); renderCart();
 Cart.proxies().forEach(i => { if (!i.printUrl) i.printUrl = i.img; if (!i.res) medirImagem(i.key); }); renderTabs(); render3D(); runSearch();
+if (location.hash === '#dono') $('#openAdmin').click();
 </script>
 </body>
 </html>
