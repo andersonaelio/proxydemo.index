@@ -944,28 +944,43 @@ function renderFiles(){
       <div><div class="file-name">${esc(i.name)}</div><span class="q ${q.nivel === '?' ? '' : q.nivel}">${esc(q.texto)}</span></div>
       <button class="btn" type="button" data-dl="${esc(i.key)}">Baixar</button>
     </div>`;
-  }).join('') + (px.length > 1 ? `<div class="paste-actions"><button class="btn" type="button" id="dlAll">Baixar todas (${px.length})</button></div>` : '');
+  }).join('') + (px.length > 1 ? `<div class="paste-actions"><button class="btn" type="button" id="dlAll">Baixar todas (${px.length})</button></div>` : '')
+    + `<div class="hint" id="dlReport" style="margin-top:10px"></div>`
+    + `<p class="hint" style="margin-top:10px">Se a imagem abrir numa aba em vez de baixar, é a fonte que não permite o download direto: é só salvar a imagem que abriu.</p>`;
 }
 function nomeArquivo(i){
   const ext = (i.printUrl.split('?')[0].match(/\.(png|jpe?g|webp)$/i) || [,'png'])[1];
   return `${i.qty}x ${i.name} ${i.code || ''}`.replace(/[^\w\s.-]/g,'').replace(/\s+/g,' ').trim() + '.' + ext;
 }
-async function baixar(i){
+/* tenta baixar o arquivo direto; devolve false se a fonte não permitir (CORS) */
+async function baixarBlob(i){
   try {
-    const r = await fetch(i.printUrl); if (!r.ok) throw 0;
+    const r = await fetch(i.printUrl, { mode:'cors' }); if (!r.ok) return false;
     const url = URL.createObjectURL(await r.blob());
     const a = Object.assign(document.createElement('a'), { href:url, download:nomeArquivo(i) });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
-  } catch(e){
-    window.open(i.printUrl, '_blank', 'noopener'); // a fonte não deixa baixar direto: abre a imagem pra salvar
-  }
+    return true;
+  } catch(e){ return false; }
 }
 $('#fileList').addEventListener('click', async e => {
   const b = e.target.closest('[data-dl]');
-  if (b){ const i = Cart.find(b.dataset.dl); if (i) baixar(i); return; }
+  if (b){
+    const i = Cart.find(b.dataset.dl); if (!i) return;
+    // abre a aba já no clique (senão o navegador bloqueia como pop-up) e decide depois
+    const aba = window.open('about:blank', '_blank');
+    const ok = await baixarBlob(i);
+    if (ok){ if (aba) aba.close(); toast('Imagem baixada', { sub: nomeArquivo(i) }); }
+    else if (aba){ aba.location.href = i.printUrl; }
+    else { location.href = i.printUrl; }
+    return;
+  }
   if (e.target.id === 'dlAll'){
-    for (const i of Cart.proxies()){ await baixar(i); await sleep(400); }
+    const falhas = [];
+    for (const i of Cart.proxies()){ if (!(await baixarBlob(i))) falhas.push(i); await sleep(350); }
+    $('#dlReport').innerHTML = falhas.length
+      ? `Essas a fonte não deixa baixar direto. Abra e salve a imagem (no celular: segurar em cima e "salvar imagem"):<ul>${falhas.map(i=>`<li><a href="${esc(i.printUrl)}" target="_blank" rel="noopener">${esc(i.name)}</a></li>`).join('')}</ul>`
+      : 'Todas baixadas.';
   }
 });
 function abrirPainel(){
