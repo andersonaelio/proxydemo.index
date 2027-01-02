@@ -721,7 +721,9 @@ function agrupar(cards){
     if (!m.has(k)) m.set(k, { k, vs: [] });
     const g = m.get(k); if (!g.vs.some(v => v.id === c.id)) g.vs.push(c);
   });
-  return [...m.values()];
+  const gs = [...m.values()];
+  gs.forEach(g => { g.vs = g.vs.map((v, i) => [v, i]).sort((a, b) => ((a[0].ordem || 0) - (b[0].ordem || 0)) || a[1] - b[1]).map(x => x[0]); });
+  return gs;
 }
 const safeUrl = u => /^https:\/\//i.test(String(u || '')) ? String(u) : '';
 
@@ -805,15 +807,22 @@ const GAMES = {
     basica: /^(Basic )?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/i,
     // Pokémon TCG Pocket é só digital (coleções A1, A2, B1, P-A...): não existe carta física pra copiar
     fisica: c => !/^(A\d|B\d|P-A)/i.test(c.id),
+    // raridade vira o nome da arte (ex.: "Illustration Rare" = arte alternativa da mesma carta)
     norm(c){
-      return { id: c.id, name: c.name, code: c.id, set: '', img: c.image + '/low.webp', imgLarge: c.image + '/high.webp', printUrl: c.image + '/high.png', grupo: 'n:' + c.name.toLowerCase() };
+      const atk = (c.attacks || []).map(a => a.name).join('+');
+      return { id: c.id, name: c.name, code: c.id, set: (c.set && c.set.name) || '', img: c.image + '/low.webp', imgLarge: c.image + '/high.webp', printUrl: c.image + '/high.png',
+        // mesma carta = mesmo nome, mesmo HP e mesmos ataques; só a arte muda
+        grupo: atk || c.hp ? ['p', c.name.toLowerCase(), c.hp || '', atk].join('|') : c.id,
+        label: c.rarity && c.rarity !== 'None' ? c.rarity : '', ordem: /illustration|special|secret|hyper|ultra|full art|alt/i.test(c.rarity || '') ? 1 : 0 };
     },
     async search(q, page){
       const soBasica = q.trim() === 'cat:energia-basica';
       const name = soBasica ? 'Energy' : (q.trim() || 'pikachu');
-      const per = 60; // a TCGdex devolve algumas cartas sem imagem, então pedimos mais e filtramos
-      const url = `https://api.tcgdex.net/v2/en/cards?name=${encodeURIComponent(name)}&pagination:page=${page}&pagination:itemsPerPage=${per}`;
-      const data = await getJSON(url) || [];
+      const per = 100;
+      const query = `query($n:String!,$p:Int!){ cards(filters:{name:$n}, pagination:{page:$p,count:${per}}) { id name image hp rarity attacks { name } set { name } } }`;
+      const r = await fetch('https://api.tcgdex.net/v2/graphql', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ query, variables: { n: name, p: page } }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = ((await r.json()).data || {}).cards || [];
       const cards = data.filter(c => c.image && this.fisica(c) && (!soBasica || this.basica.test(c.name))).map(c => this.norm(c));
       return { cards, more: data.length === per };
     },
@@ -837,17 +846,34 @@ const GAMES = {
       return { id: c.id, name: c.name, code: (c.set||'').toUpperCase() + ' ' + (c.collector_number||''), set: c.set_name || '',
         img: f.normal || f.small, imgLarge: f.large || f.normal, printUrl: f.png || f.large || f.normal, thumb: f.small || f.normal,
         grupo: c.oracle_id || (c.card_faces && c.card_faces[0].oracle_id) || c.name,
+        ...this.tipoArte(c), printsUri: /^https:\/\/api\.scryfall\.com\//.test(c.prints_search_uri || '') ? c.prints_search_uri : '',
         back: v ? (v.png || v.large || v.normal) : null, backView: v ? (v.large || v.normal) : null };
+    },
+    // dá nome pra cada versão e põe a arte normal primeiro; crossover (Marvel, Tartarugas...) vai pro fim
+    tipoArte(c){
+      const fe = c.frame_effects || [];
+      if (c.security_stamp === 'triangle') return { label: 'Crossover', ordem: 4 };
+      if (c.border_color === 'borderless') return { label: 'Sem borda', ordem: 2 };
+      if (fe.includes('showcase')) return { label: 'Showcase', ordem: 2 };
+      if (fe.includes('extendedart')) return { label: 'Arte estendida', ordem: 1 };
+      if (c.full_art) return { label: 'Arte total', ordem: 2 };
+      if (c.promo) return { label: 'Promo', ordem: 3 };
+      return { label: 'Normal', ordem: 0 };
     },
     async search(q, page){
       const query = q.trim() || 'f:commander';
       const order = q.trim() ? 'name' : 'edhrec';
       const extras = /t:token|is:token/.test(query) ? '&include_extras=true' : '';
-      // unique=art: uma entrada por arte diferente; o site junta as artes da mesma carta (oracle_id)
-      const uniq = /unique:/.test(query) ? '' : '&unique=art';
-      const data = await getJSON(`https://api.scryfall.com/cards/search?q=${encodeURIComponent(query)}&order=${order}&page=${page}${extras}${uniq}`);
+      // a grade mostra uma carta por vez; as outras artes só são buscadas quando a pessoa abre a carta (artes())
+      const data = await getJSON(`https://api.scryfall.com/cards/search?q=${encodeURIComponent(query)}&order=${order}&page=${page}${extras}`);
       if (!data) return { cards: [], more: false };
       return { cards: data.data.map(c => this.norm(c)).filter(c => c.img), more: !!data.has_more };
+    },
+    // todas as artes diferentes da mesma carta (uma consulta só, na hora que abre)
+    async artes(c){
+      if (!c.printsUri) return [];
+      const data = await getJSON(c.printsUri.replace(/unique=prints/, 'unique=art'));
+      return data ? data.data.map(x => this.norm(x)).filter(x => x.img) : [];
     },
     async lookup(name){
       const clean = name.replace(/\s*\([A-Z0-9]{2,6}\)\s*[\w-]*\s*$/,'').replace(/\s*\*F\*\s*$/i,'').trim();
@@ -1144,7 +1170,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.cla
 /* =========================================================
    5. UI PROXIES
    ========================================================= */
-const state = { game: 'onepiece', q: '', page: 1, cards: [], grupos: [], sel: {}, loading: false, reqId: 0 };
+const state = { game: 'onepiece', q: '', page: 1, cards: [], grupos: [], sel: {}, artes: {}, loading: false, reqId: 0 };
 const versaoSel = g => g.vs.find(v => v.id === state.sel[g.k]) || g.vs[0];
 const qtdGrupo = g => g.vs.reduce((s, v) => s + Cart.qtyOf(proxyKey(state.game, v)), 0);
 
@@ -1164,7 +1190,7 @@ function renderSubtabs(){
 }
 $('#gameTabs').addEventListener('click', e => {
   const b = e.target.closest('[data-game]'); if (!b || b.dataset.game === state.game) return;
-  state.game = b.dataset.game; state.q = ''; $('#q').value = ''; state.sel = {};
+  state.game = b.dataset.game; state.q = ''; $('#q').value = ''; state.sel = {}; state.artes = {};
   $('#pasteReport').innerHTML = ''; $('#pasteStatus').textContent = '';
   renderTabs(); runSearch();
 });
@@ -1176,16 +1202,16 @@ function cardHTML(g, gi){
   if (!vis.includes(c)) vis[vis.length - 1] = c;
   const arts = n > 1 ? `<div class="arts" role="group" aria-label="Artes de ${esc(c.name)}">
       <span class="arts-lbl">${n} artes</span>
-      ${vis.map(v => `<button type="button" class="art" data-art="${gi}" data-v="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.code)}${v.set ? ' · '+esc(v.set) : ''}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy" decoding="async"></button>`).join('')}
+      ${vis.map(v => `<button type="button" class="art" data-art="${gi}" data-v="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.label || v.code)}${v.set ? ' · '+esc(v.set) : ''}" title="${esc([v.label, v.set].filter(Boolean).join(' · '))}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy" decoding="async"></button>`).join('')}
       ${n > vis.length ? `<button type="button" class="art-more" data-open="${gi}" aria-label="Ver todas as ${n} artes">+${n - vis.length}</button>` : ''}
-    </div>` : '';
+    </div>` : (c.printsUri && !g.carregou ? `<div class="arts"><button type="button" class="art-more" data-open="${gi}">Ver outras artes</button></div>` : '');
   return `<div class="card" data-g="${gi}">
     <button class="card-img${c.land ? ' land':''}" data-open="${gi}" aria-label="Ver ${esc(c.name)}">
       <img src="${esc(c.img)}" alt="${esc(c.name)}" ${gi < 6 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       ${q ? `<span class="card-qty">${q}</span>` : ''}
     </button>
     <p class="card-name">${esc(c.name)}</p>
-    <p class="card-meta">${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}</p>
+    <p class="card-meta">${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}${n > 1 && c.label ? ` · <strong>${esc(c.label)}</strong>` : ''}</p>
     ${arts}
     <button class="card-add" data-add="${gi}">+ Adicionar</button>
   </div>`;
@@ -1202,6 +1228,7 @@ function renderResults(){
     return;
   }
   state.grupos = agrupar(state.cards);
+  state.grupos.forEach(g => { if (state.artes[g.k]){ g.vs = state.artes[g.k]; g.carregou = true; } });
   box.innerHTML = `<div class="grid">${state.grupos.map((g, i) => cardHTML(g, i)).join('')}</div>`;
 }
 
@@ -1283,13 +1310,13 @@ function openModal(g){
   const gi = state.grupos.indexOf(g);
   const draw = () => {
     const versoes = g.vs.length > 1 ? `<p style="margin:0 0 6px;font-weight:600">Escolha a arte <span class="hint">(${g.vs.length})</span></p>
-        <div class="versoes" role="group" aria-label="Artes disponíveis">${g.vs.map((v, i) => `<button type="button" class="art" data-mv="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.code)}${v.set ? ' · '+esc(v.set) : ''}${i === 0 ? ' (padrão)' : ''}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+        <div class="versoes" role="group" aria-label="Artes disponíveis">${g.vs.map((v, i) => `<button type="button" class="art" data-mv="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.label || v.code)}${v.set ? ' · '+esc(v.set) : ''}${i === 0 ? ' (padrão)' : ''}" title="${esc([v.label, v.set].filter(Boolean).join(' · '))}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
     const inCart = Cart.qtyOf(proxyKey(state.game, c));
     $('#modalBody').innerHTML = `
       <div class="big"><img src="${esc(c.imgLarge || c.img)}" alt="${esc(c.name)}"></div>
       <div>
         <h2>${esc(c.name)}</h2>
-        <p class="meta">${esc(GAMES[state.game].label)} · ${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}</p>
+        <p class="meta">${esc(GAMES[state.game].label)} · ${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}${g.vs.length > 1 && c.label ? ` · <strong>${esc(c.label)}</strong>` : ''}</p>
         ${versoes}
         ${c.back ? `<p class="hint" style="margin:-8px 0 14px">Carta de duas faces: o verso entra como uma carta a mais na folha. <a href="${esc(c.backView)}" target="_blank" rel="noopener">Ver verso</a></p>` : ''}
         <p style="margin:0 0 6px;font-weight:600">Quantidade</p>
@@ -1312,6 +1339,18 @@ function openModal(g){
   };
   draw();
   modal.showModal();
+  const G = GAMES[state.game];
+  if (G.artes && !g.carregou && c.printsUri){
+    g.carregou = true;
+    $('#modalBody .meta').insertAdjacentHTML('afterend', '<p class="hint" id="mArtesLoad" style="margin:-8px 0 14px">Buscando outras artes…</p>');
+    G.artes(c).then(vs => {
+      const todas = agrupar([c, ...vs])[0];
+      if (todas && todas.vs.length > 1) g.vs = todas.vs;
+      state.artes[g.k] = g.vs;
+      if (modal.open) draw();
+      const el = document.querySelector(`#results [data-g="${gi}"]`); if (el) el.outerHTML = cardHTML(g, gi);
+    }).catch(() => { g.carregou = false; const l = $('#mArtesLoad'); if (l) l.textContent = 'Não deu pra buscar as outras artes agora.'; });
+  }
 }
 $('#closeModal').onclick = () => modal.close();
 modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
