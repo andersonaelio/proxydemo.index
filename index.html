@@ -81,6 +81,13 @@ section.block{padding:56px 0}
 .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:600;font-size:15px;min-height:44px}
 .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 
+/* subcategorias do jogo */
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 18px}
+.subtabs:empty{display:none}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:40px;color:var(--ink-2)}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--accent-ink)}
+
 /* toolbar */
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .search{flex:1 1 280px;display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -179,6 +186,70 @@ footer .disc{max-width:70ch;margin:16px 0 0;color:#a9a69e;font-size:14px}
 .admin h2{margin:0 0 4px}
 .preview{background:var(--muted);border-radius:8px;padding:12px 14px;font-size:15px;margin:4px 0 18px}
 
+/* painel do dono em abas */
+#adminModal{max-width:min(1180px,96vw);height:min(92vh,980px)}
+#adminModal[open]{display:flex;flex-direction:column}
+.adm-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 64px 0 24px;border-bottom:1px solid var(--line)}
+.adm-head h2{margin:0 0 12px;font-size:22px}
+.adm-tabs{display:flex;gap:4px;overflow-x:auto;width:100%;scrollbar-width:none}
+.adm-tab{border:0;background:transparent;padding:12px 14px;font-weight:600;font-size:15px;color:var(--ink-2);border-bottom:3px solid transparent;white-space:nowrap;min-height:44px}
+.adm-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.adm-body{flex:1;overflow:auto;padding:24px}
+.adm-panel[hidden]{display:none}
+.adm-panel > .admin{padding:0}
+.calc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-side{position:static}}
+@media (max-width:640px){
+  #adminModal{max-width:100vw;width:100vw;height:100vh;height:100svh;max-height:none;margin:0;border-radius:0}
+  .adm-head{padding:14px 56px 0 16px}.adm-body{padding:16px}
+  .cbox{padding:14px}.cgrid .cf[style*="span 2"]{grid-column:auto!important}
+  .prices{grid-template-columns:1fr}
+}
+.cbox{background:var(--bg);border-radius:12px;padding:18px;margin-bottom:16px}
+.cbox h3{margin:0 0 2px;font-size:17px}
+.cbox > .hint{margin:0 0 14px;font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cf label{font-size:13px;font-weight:600;color:var(--ink-2)}
+.cf input,.cf select,.cf textarea{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px;background:var(--surface);width:100%;min-height:44px}
+.cf textarea{min-height:64px;resize:vertical}
+.cf small{font-size:13px;color:var(--ink-2)}
+.hm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;text-align:left;min-height:56px}
+.seg button b{display:block;font-size:15px}.seg button span{font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink);border-color:var(--ink)}
+.seg button[aria-pressed="true"] span{color:#cfcdc6}
+.fil{background:var(--surface);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+@media (max-width:640px){.fil{grid-template-columns:1fr 1fr}.fil .cf:first-child{grid-column:1/-1}}
+.mini{font-size:13px;color:var(--ink-2)}.mini b{display:block;color:var(--ink);font-size:15px}
+.calc-side{position:sticky;top:0;display:flex;flex-direction:column;gap:14px}
+.res{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.res .big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.bars{margin-top:12px;display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}
+.bar-row i{grid-column:1/-1;height:5px;border-radius:9px;background:var(--muted);position:relative;overflow:hidden}
+.bar-row i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ink)}
+.minp{background:#fff3d6;color:#5c3d00;border-radius:12px;padding:14px 16px;font-size:14px}
+.minp b{font-size:16px;display:block;color:#3d2800}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{border-radius:12px;padding:14px;background:var(--bg)}
+.pcard.dark{background:var(--ink);color:#fff}
+.pcard .v{font-size:26px;font-weight:800;margin:4px 0}
+.pcard .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;font-size:13px}
+.pcard .kv div{background:rgba(127,127,127,.12);border-radius:8px;padding:6px 8px}
+.pcard .kv b{display:block;font-size:14px}
+.pos{color:#1d8a52}.neg{color:#c0392b}.pcard.dark .pos{color:#6fe3a5}
+.row-act{display:flex;gap:8px;flex-wrap:wrap}
+.item-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.item{background:var(--bg);border-radius:10px;padding:14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h4{margin:0;font-size:15px}.item p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.item .row-act button{border:0;background:transparent;min-height:36px;min-width:36px;border-radius:8px;font-size:14px;font-weight:600;text-decoration:underline}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--bg);border-radius:10px;padding:14px}.kpi b{display:block;font-size:22px}.kpi span{font-size:13px;color:var(--ink-2)}
+.x-btn{border:0;background:transparent;min-width:40px;min-height:40px;border-radius:8px;font-size:20px}
+.x-btn:hover{background:var(--muted)}
+
 /* modal */
 dialog{border:0;border-radius:14px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -197,6 +268,33 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .toast .t-txt small{display:block;color:#bdbab2;font-size:13px}
 .toast button{flex:none;background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;min-height:40px}
 .card-add.done{background:var(--accent);color:var(--accent-ink)}
+/* artes alternativas na busca */
+.arts{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:-2px}
+.arts-lbl{font-size:13px;color:var(--ink-2);width:100%;margin-bottom:-1px}
+.art{width:30px;aspect-ratio:63/88;border-radius:3px;overflow:hidden;border:0;padding:0;background:var(--muted);outline:2px solid transparent;outline-offset:1px;min-height:0}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art[aria-pressed="true"]{outline-color:var(--ink)}
+.art-more{border:1px solid var(--line);background:transparent;border-radius:999px;padding:0 10px;height:30px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.versoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:0 0 18px;max-height:236px;overflow:auto;padding:3px}
+.versoes .art{width:100%}
+.versoes .art small{display:block}
+/* prévia das folhas no carrinho */
+.sheet-prev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:6px}
+.sp{margin:0}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:6px;aspect-ratio:210/297;align-content:center}
+.sp-grid > *{aspect-ratio:63/88;border-radius:2px;overflow:hidden;background:var(--muted)}
+.sp-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-grid .vaga{background:transparent;border:1px dashed var(--line)}
+.sp-grid .vs{background:var(--ink)}
+.sp figcaption{font-size:13px;color:var(--ink-2);margin-top:5px}
+/* gerador de folhas */
+.gen{background:var(--surface);border-radius:10px;padding:16px;margin:0 0 24px}
+.gen .cgrid{margin:10px 0 12px}
+.gen label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:40px}
+.gen select{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:15px;background:var(--surface);width:100%}
+/* pedido compartilhado */
+.share-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}
+.share-thumbs img{width:44px;aspect-ratio:63/88;object-fit:cover;border-radius:3px;background:var(--muted)}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
 .cart-btn.bump{animation:bump .45s ease}
 .files{margin-top:8px;border-top:1px solid var(--line);padding-top:20px}
@@ -250,6 +348,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       </div>
 
       <div class="tabs" role="tablist" aria-label="Jogo" id="gameTabs"></div>
+      <div class="subtabs" id="subTabs" role="group" aria-label="Categoria"></div>
 
       <div class="toolbar">
         <form class="search" id="searchForm" role="search">
@@ -330,40 +429,241 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 <!-- painel do dono -->
 <dialog id="adminModal" aria-labelledby="adminTitle">
-  <div style="position:relative">
-    <button class="icon-btn close" id="closeAdmin" aria-label="Fechar" style="position:absolute;top:10px;right:10px">×</button>
-    <form class="admin" id="adminForm">
-      <h2 id="adminTitle">Painel do dono</h2>
-      <p class="hint">Na demo, os valores ficam salvos só neste navegador. Na versão final, vão pra um painel com login.</p>
-      <div class="form-row">
-        <label for="cfgPreco">Preço por folha (R$)</label>
-        <input id="cfgPreco" type="number" min="0" step="0.01" inputmode="decimal" required>
-      </div>
-      <div class="form-row">
-        <label for="cfgPorFolha">Cartas por folha</label>
-        <input id="cfgPorFolha" type="number" min="1" max="9" step="1" inputmode="numeric" required>
-        <small>Máximo de 9.</small>
-      </div>
-      <div class="preview" id="cfgPreview"></div>
-      <div class="form-row">
-        <label for="cfgWhats">WhatsApp que recebe os pedidos</label>
-        <input id="cfgWhats" type="tel" inputmode="numeric" autocomplete="off">
-        <small>Só números, com DDI e DDD (ex.: 55 + DDD + número).</small>
-      </div>
-      <div class="form-row">
-        <label for="cfgLink">Link da ferramenta de proxy</label>
-        <input id="cfgLink" type="url" inputmode="url" autocomplete="off">
-      </div>
-      <div class="paste-actions">
-        <button class="btn solid" type="submit">Salvar</button>
-        <button class="btn" type="button" id="resetAdmin" style="border-color:transparent">Voltar ao padrão</button>
-      </div>
-      <div class="files">
+  <button class="icon-btn close" id="closeAdmin" aria-label="Fechar" style="position:absolute;top:10px;right:10px;z-index:2">×</button>
+  <div class="adm-head">
+    <h2 id="adminTitle">Painel do dono</h2>
+    <div class="adm-tabs" role="tablist" aria-label="Seções do painel">
+      <button class="adm-tab" role="tab" data-panel="loja" aria-selected="true">Loja e proxies</button>
+      <button class="adm-tab" role="tab" data-panel="imagens" aria-selected="false">Imagens do pedido</button>
+      <button class="adm-tab" role="tab" data-panel="calc" aria-selected="false">Calculadora 3D</button>
+      <button class="adm-tab" role="tab" data-panel="projetos" aria-selected="false">Projetos</button>
+      <button class="adm-tab" role="tab" data-panel="cadastros" aria-selected="false">Impressoras e filamentos</button>
+    </div>
+  </div>
+  <div class="adm-body">
+    <p class="hint" style="margin:0 0 18px">Demo: tudo o que for salvo aqui fica só neste navegador. Na versão final, vai pra um painel com login.</p>
+
+    <!-- LOJA -->
+    <section class="adm-panel" data-panel="loja">
+      <form class="admin" id="adminForm" style="max-width:520px">
+        <div class="form-row">
+          <label for="cfgPreco">Preço por folha (R$)</label>
+          <input id="cfgPreco" type="number" min="0" step="0.01" inputmode="decimal" required>
+        </div>
+        <div class="form-row">
+          <label for="cfgPorFolha">Cartas por folha</label>
+          <input id="cfgPorFolha" type="number" min="1" max="9" step="1" inputmode="numeric" required>
+          <small>Máximo de 9.</small>
+        </div>
+        <div class="preview" id="cfgPreview"></div>
+        <div class="form-row">
+          <label for="cfgWhats">WhatsApp que recebe os pedidos</label>
+          <input id="cfgWhats" type="tel" inputmode="numeric" autocomplete="off">
+          <small>Só números, com DDI e DDD (ex.: 55 + DDD + número).</small>
+        </div>
+        <div class="form-row">
+          <label for="cfgLink">Link da ferramenta de proxy</label>
+          <input id="cfgLink" type="url" inputmode="url" autocomplete="off">
+        </div>
+        <div class="form-row">
+          <label for="cfgVerso">Imagem do verso Trevo (link)</label>
+          <input id="cfgVerso" type="url" inputmode="url" autocomplete="off">
+          <small>Aparece na prévia das folhas e nas páginas de verso pra impressão. Vazio = verso pendente.</small>
+        </div>
+        <div class="paste-actions">
+          <button class="btn solid" type="submit">Salvar</button>
+          <button class="btn" type="button" id="resetAdmin" style="border-color:transparent">Voltar ao padrão</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- IMAGENS -->
+    <section class="adm-panel" data-panel="imagens" hidden>
+      <div class="files" style="border:0;padding:0;margin:0;max-width:640px">
+        <div class="gen">
+          <h3 style="margin-top:0">Folhas pra impressão</h3>
+          <p class="hint" style="margin:0">Monta as cartas do pedido em folhas no tamanho real da carta (63 x 88 mm), prontas pra imprimir ou salvar em PDF. Recebeu um pedido pelo WhatsApp? Abra o link do pedido que vem na mensagem e ele entra aqui.</p>
+          <div class="cgrid">
+            <div class="cf"><label for="gPapel">Papel</label><select id="gPapel"><option value="a4">A4 (210 x 297 mm)</option><option value="carta">Carta (216 x 279 mm)</option></select></div>
+            <div class="cf"><label for="gGap">Espaço entre cartas</label><select id="gGap"><option value="0">Sem espaço (corte único)</option><option value="1">1 mm</option><option value="2">2 mm</option><option value="3">3 mm</option></select></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="gMarcas" checked> Marcas de corte</label>
+          <label class="chk"><input type="checkbox" id="gVerso"> Páginas de verso (frente e verso, virando pela borda maior)</label>
+          <p class="hint" id="gVersoHint" style="margin:0 0 12px"></p>
+          <button class="btn solid" type="button" id="gGerar">Gerar folhas</button>
+        </div>
         <h3>Imagens pra impressão</h3>
         <p class="hint" style="margin:0 0 8px">As cartas que estão no carrinho agora, na maior resolução que a fonte oferece. Ideal: 745 x 1040 px (300 dpi).</p>
         <div id="fileList"></div>
       </div>
-    </form>
+    </section>
+
+    <!-- CALCULADORA -->
+    <section class="adm-panel" data-panel="calc" hidden>
+      <div class="calc">
+        <div>
+          <div class="cbox">
+            <h3>Projeto</h3>
+            <p class="hint">Identifique a peça e quantas unidades serão produzidas.</p>
+            <div class="cgrid">
+              <div class="cf" style="grid-column:span 2"><label for="cNome">Nome do projeto</label><input id="cNome" placeholder="Ex.: Suporte de celular articulado"></div>
+              <div class="cf"><label for="cQtd">Quantidade de peças</label><input id="cQtd" type="number" min="1" step="1" inputmode="numeric" value="1"></div>
+            </div>
+            <p class="mini" style="margin:14px 0 8px">Filamento, tempo de impressão e mão de obra informados são:</p>
+            <div class="seg" id="cModo">
+              <button type="button" data-modo="peca" aria-pressed="true"><b>Por peça</b><span>Multiplicamos pela quantidade</span></button>
+              <button type="button" data-modo="lote" aria-pressed="false"><b>Do lote inteiro</b><span>Já inclui todas as peças</span></button>
+            </div>
+            <div class="cf" style="margin-top:12px"><label for="cObs">Observações (opcional)</label><textarea id="cObs" placeholder="Cliente, cor, acabamento..."></textarea></div>
+          </div>
+
+          <div class="cbox">
+            <h3>Material</h3>
+            <p class="hint">Peso do fatiador, incluindo suportes e purga. Um filamento por cor/material (até 13).</p>
+            <div id="cFils"></div>
+            <div class="row-act" style="justify-content:space-between;align-items:center">
+              <button type="button" class="btn" id="cAddFil">+ Adicionar filamento <span class="mini" id="cFilCount"></span></button>
+              <div class="mini">Custo do material · <span id="cMatG">0 g</span><b id="cMatV">R$ 0,00</b></div>
+            </div>
+          </div>
+
+          <div class="cbox">
+            <h3>Impressora e energia</h3>
+            <p class="hint">Depreciação por hora e consumo elétrico durante a impressão.</p>
+            <div class="cf" style="margin-bottom:12px"><label for="cImp">Impressora cadastrada</label><select id="cImp"></select></div>
+            <div class="cgrid">
+              <div class="cf"><label for="cImpCusto">Custo da impressora (R$)</label><input id="cImpCusto" type="number" min="0" step="0.01" inputmode="decimal"></div>
+              <div class="cf"><label for="cImpVida">Vida útil (horas)</label><input id="cImpVida" type="number" min="0" step="1" inputmode="numeric"><small id="cDepH"></small></div>
+              <div class="cf"><label for="cImpW">Potência média (W)</label><input id="cImpW" type="number" min="0" step="1" inputmode="numeric"><small>Consumo médio, não o de pico.</small></div>
+            </div>
+            <div class="cgrid" style="margin-top:12px">
+              <div class="cf"><label id="lImpT">Tempo de impressão (por peça)</label><div class="hm"><input id="cImpH" type="number" min="0" step="1" inputmode="numeric" placeholder="0 h" aria-label="Horas de impressão"><input id="cImpM" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="0 min" aria-label="Minutos de impressão"></div></div>
+              <div class="cf"><label for="cTarifa">Tarifa de energia (R$/kWh)</label><input id="cTarifa" type="number" min="0" step="0.01" inputmode="decimal"><small>Veja na conta de luz.</small></div>
+            </div>
+            <div class="cgrid" style="margin-top:12px">
+              <div class="mini">Consumo<b id="cKwh">0 kWh</b></div><div class="mini">Energia<b id="cEnergia">R$ 0,00</b></div><div class="mini">Depreciação<b id="cDep">R$ 0,00</b></div>
+            </div>
+          </div>
+
+          <div class="cbox">
+            <h3>Mão de obra</h3>
+            <p class="hint">Fatiamento, preparação, remoção de suportes, acabamento e embalagem.</p>
+            <div class="cgrid">
+              <div class="cf"><label id="lMoT">Tempo de trabalho (por peça)</label><div class="hm"><input id="cMoH" type="number" min="0" step="1" inputmode="numeric" placeholder="0 h" aria-label="Horas de trabalho"><input id="cMoM" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="0 min" aria-label="Minutos de trabalho"></div></div>
+              <div class="cf"><label for="cHora">Valor da sua hora (R$)</label><input id="cHora" type="number" min="0" step="0.01" inputmode="decimal"></div>
+            </div>
+          </div>
+
+          <div class="cbox">
+            <h3>Markup de venda</h3>
+            <p class="hint">Multiplicador sobre o custo total: 3 significa vender por 3× o custo.</p>
+            <div class="cgrid">
+              <div class="cf"><label for="cMkB2B">Markup B2B (revenda / empresas)</label><input id="cMkB2B" type="number" min="0" step="0.1" inputmode="decimal"></div>
+              <div class="cf"><label for="cMkB2C">Markup B2C (consumidor final)</label><input id="cMkB2C" type="number" min="0" step="0.1" inputmode="decimal"></div>
+            </div>
+          </div>
+
+          <details class="cbox">
+            <summary style="cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center"><b style="font-size:17px">Custos opcionais e taxas</b><span class="hint" style="margin:0">Falhas, embalagem, manutenção, impostos e taxa de marketplace/cartão. Padrão zero.</span></summary>
+            <div class="cgrid" style="margin-top:14px">
+              <div class="cf"><label for="cFalha">Taxa de falha (%)</label><input id="cFalha" type="number" min="0" max="95" step="0.1" inputmode="decimal"><small>Reserva sobre material, energia, depreciação e manutenção.</small></div>
+              <div class="cf"><label for="cEmb">Embalagem por peça (R$)</label><input id="cEmb" type="number" min="0" step="0.01" inputmode="decimal"></div>
+              <div class="cf"><label for="cOutros">Outros custos, total (R$)</label><input id="cOutros" type="number" min="0" step="0.01" inputmode="decimal"><small>Cola, tinta, parafusos, frete de insumos...</small></div>
+              <div class="cf"><label for="cManut">Manutenção (R$/h)</label><input id="cManut" type="number" min="0" step="0.01" inputmode="decimal"><small>Bicos, correias, lubrificação.</small></div>
+              <div class="cf"><label for="cImposto">Impostos sobre a venda (%)</label><input id="cImposto" type="number" min="0" max="95" step="0.1" inputmode="decimal"><small>Ex.: MEI/Simples. Percentual do preço.</small></div>
+              <div class="cf"><label for="cTaxaMkt">Taxa marketplace / cartão (%)</label><input id="cTaxaMkt" type="number" min="0" max="95" step="0.1" inputmode="decimal"><small>Comissão cobrada sobre o preço.</small></div>
+            </div>
+          </details>
+
+          <div class="cbox">
+            <h3>Testar um preço próprio</h3>
+            <p class="hint">Quer cobrar um valor diferente? Veja se dá lucro ou prejuízo.</p>
+            <div class="cf" style="max-width:320px"><label for="cTeste">Preço de venda por unidade (R$)</label><input id="cTeste" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Deixe vazio para ignorar"></div>
+            <p id="cTesteRes" style="margin:10px 0 0;font-weight:600"></p>
+          </div>
+        </div>
+
+        <div class="calc-side">
+          <div class="res">
+            <div class="mini">Custo total de produção</div>
+            <div class="big" id="rTotal">R$ 0,00</div>
+            <div class="mini" id="rUnit"></div>
+            <div class="mini" id="rResumo" style="margin-top:6px"></div>
+            <div class="bars" id="rBars"></div>
+          </div>
+          <div class="minp" id="rMin"></div>
+          <div class="prices">
+            <div class="pcard" id="rB2B"></div>
+            <div class="pcard dark" id="rB2C"></div>
+          </div>
+          <div class="row-act">
+            <button type="button" class="btn solid" id="cSalvar">Salvar projeto</button>
+            <button type="button" class="btn" id="cLoja">Usar na loja (preço B2C)</button>
+            <button type="button" class="btn" id="cOrc">Orçamento (PDF)</button>
+            <button type="button" class="btn" id="cNovo" style="border-color:transparent">Novo cálculo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section class="adm-panel" data-panel="projetos" hidden>
+      <div class="kpis" id="pKpis"></div>
+      <div class="cf" style="max-width:360px;margin-bottom:14px"><label for="pBusca">Buscar projeto</label><input id="pBusca" type="search" placeholder="Nome do projeto"></div>
+      <div class="item-list" id="pLista"></div>
+    </section>
+
+    <!-- CADASTROS -->
+    <section class="adm-panel" data-panel="cadastros" hidden>
+      <div class="cbox">
+        <h3>Padrões de cálculo</h3>
+        <p class="hint">Usados automaticamente em cada cálculo novo. Dá pra mudar em cada cálculo.</p>
+        <div class="cgrid" id="dGrid">
+          <div class="cf"><label for="dTarifa">Tarifa de energia (R$/kWh)</label><input id="dTarifa" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="cf"><label for="dHora">Valor da sua hora (R$)</label><input id="dHora" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="cf"><label for="dMkB2B">Markup B2B</label><input id="dMkB2B" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div class="cf"><label for="dMkB2C">Markup B2C</label><input id="dMkB2C" type="number" min="0" step="0.1" inputmode="decimal"></div>
+          <div class="cf"><label for="dFalha">Taxa de falha (%)</label><input id="dFalha" type="number" min="0" max="95" step="0.1" inputmode="decimal"></div>
+          <div class="cf"><label for="dImposto">Impostos sobre a venda (%)</label><input id="dImposto" type="number" min="0" max="95" step="0.1" inputmode="decimal"></div>
+          <div class="cf"><label for="dTaxaMkt">Taxa marketplace / cartão (%)</label><input id="dTaxaMkt" type="number" min="0" max="95" step="0.1" inputmode="decimal"></div>
+        </div>
+        <div class="paste-actions"><button type="button" class="btn solid" id="dSalvar">Salvar padrões</button></div>
+      </div>
+      <div class="cbox">
+        <div class="row-act" style="justify-content:space-between;align-items:center;margin-bottom:12px"><div><h3>Impressoras</h3><p class="hint" style="margin:0">Custo, vida útil estimada e potência média de cada máquina.</p></div><button type="button" class="btn" id="iNova">+ Nova impressora</button></div>
+        <div id="iForm" hidden class="cgrid" style="background:var(--surface);padding:12px;border-radius:10px;margin-bottom:12px">
+          <div class="cf"><label for="iNome">Nome</label><input id="iNome" placeholder="Ex.: Bambu A1"></div>
+          <div class="cf"><label for="iCusto">Custo (R$)</label><input id="iCusto" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="cf"><label for="iVida">Vida útil (h)</label><input id="iVida" type="number" min="1" step="1" inputmode="numeric"></div>
+          <div class="cf"><label for="iW">Potência média (W)</label><input id="iW" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div class="row-act" style="align-items:end"><button type="button" class="btn solid" id="iSalvar">Salvar</button><button type="button" class="btn" id="iCancelar" style="border-color:transparent">Cancelar</button></div>
+        </div>
+        <div class="item-list" id="iLista"></div>
+      </div>
+      <div class="cbox">
+        <div class="row-act" style="justify-content:space-between;align-items:center;margin-bottom:12px"><div><h3>Filamentos</h3><p class="hint" style="margin:0">Preço por quilo de cada material.</p></div><button type="button" class="btn" id="fNovo">+ Novo filamento</button></div>
+        <div id="fForm" hidden class="cgrid" style="background:var(--surface);padding:12px;border-radius:10px;margin-bottom:12px">
+          <div class="cf"><label for="fNome">Nome</label><input id="fNome" placeholder="Ex.: PLA preto Voolt"></div>
+          <div class="cf"><label for="fTipo">Material</label><input id="fTipo" placeholder="PLA, PETG, ABS..."></div>
+          <div class="cf"><label for="fPreco">Preço (R$/kg)</label><input id="fPreco" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="row-act" style="align-items:end"><button type="button" class="btn solid" id="fSalvar">Salvar</button><button type="button" class="btn" id="fCancelar" style="border-color:transparent">Cancelar</button></div>
+        </div>
+        <div class="item-list" id="fLista"></div>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- pedido compartilhado por link -->
+<dialog id="shareModal" aria-labelledby="shareTitle" style="max-width:min(520px,94vw)">
+  <div style="padding:24px">
+    <h2 id="shareTitle" style="margin:0 0 6px">Pedido compartilhado</h2>
+    <div id="shareBody"></div>
+    <div class="paste-actions">
+      <button class="btn solid" type="button" id="shareJuntar">Juntar ao meu carrinho</button>
+      <button class="btn" type="button" id="shareSo">Abrir só esse pedido</button>
+      <button class="btn" type="button" id="shareCancelar" style="border-color:transparent">Cancelar</button>
+    </div>
   </div>
 </dialog>
 
@@ -376,16 +676,17 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 const CONFIG = {
   whatsapp: '',                 // formato: DDI+DDD+número, só dígitos (vazio = abre o WhatsApp pra escolher o contato)
   linkFerramenta: '',           // link do site de proxy que ele usa ("Proxit"?)
+  versoImg: '',                 // link da imagem do verso Trevo (pendente: arte do Gabriel)
   precoFolha: 15.00,            // VALOR DE EXEMPLO por folha (o dono muda no painel)
   cartasPorFolha: 9,            // máximo de cartas por folha
   moeda: v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),
-  porPagina: 40,
+  porPagina: 24,
   // Resolução pra impressão (carta 63x88 mm a 300 dpi = 745x1040 px)
   impressaoIdeal: 740,          // largura em px a partir da qual a imagem é boa
   impressaoMinima: 600          // abaixo disso a imagem é marcada como baixa
 };
 // Painel do dono: valores salvos neste navegador sobrescrevem o CONFIG (na versão final isso vai pra um banco)
-const AJUSTAVEIS = ['precoFolha','cartasPorFolha','whatsapp','linkFerramenta'];
+const AJUSTAVEIS = ['precoFolha','cartasPorFolha','whatsapp','linkFerramenta','versoImg'];
 try {
   const salvo = JSON.parse(localStorage.getItem('trevo-config') || '{}');
   AJUSTAVEIS.forEach(k => { if (salvo[k] !== undefined && salvo[k] !== '') CONFIG[k] = salvo[k]; });
@@ -394,7 +695,8 @@ function folhas(n){ return Math.ceil(n / CONFIG.cartasPorFolha); }
 
 /* =========================================================
    2. ADAPTADORES (cada jogo devolve cartas no mesmo formato)
-   { id, name, code, set, img, imgLarge }
+   { id, name, code, set, img, imgLarge, thumb, grupo }
+   grupo = chave da "mesma carta": versões com a mesma chave aparecem juntas como artes alternativas
    ========================================================= */
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function getJSON(url){
@@ -404,34 +706,87 @@ async function getJSON(url){
   return r.json();
 }
 
+/* deixa as versões da mesma carta lado a lado, com a versão normal (sem _p1, _r1...) primeiro */
+function juntarVersoes(list){
+  const m = new Map();
+  list.forEach(c => { const k = c.grupo || c.id; if (!m.has(k)) m.set(k, []); m.get(k).push(c); });
+  const alt = c => /_[a-z]\d*$/i.test(c.id) ? 1 : 0;
+  return [...m.values()].flatMap(vs => vs.sort((a,b) => alt(a) - alt(b)));
+}
+/* agrupa os resultados carregados: cada grupo vira um card com as artes alternativas embaixo */
+function agrupar(cards){
+  const m = new Map();
+  cards.forEach(c => {
+    const k = c.grupo || c.id;
+    if (!m.has(k)) m.set(k, { k, vs: [] });
+    const g = m.get(k); if (!g.vs.some(v => v.id === c.id)) g.vs.push(c);
+  });
+  return [...m.values()];
+}
+const safeUrl = u => /^https:\/\//i.test(String(u || '')) ? String(u) : '';
+
 const GAMES = {
   onepiece: {
     label: 'One Piece',
     hint: 'Busque pelo nome ou pelo código (ex.: OP01-001).',
-    _all: null,
-    async load(){
-      if (this._all) return this._all;
-      const base = 'https://optcgapi.com/api/';
-      const [sets, st, promos] = await Promise.all([
-        getJSON(base+'allSetCards/'),
-        getJSON(base+'allSTCards/').catch(()=>[]),
-        getJSON(base+'allPromoCards/').catch(()=>[])
-      ]);
-      const raw = [...(sets||[]), ...(st||[]), ...(promos||[])];
+    atalhos: [['Líderes', 'tipo:leader'], ['Cartas DON!!', 'DON!!']],
+    _all: null, _loading: null,
+    /* Estratégia de velocidade:
+       1. Se já tem cópia salva no navegador, mostra na hora e atualiza em segundo plano (1x por dia).
+       2. Sem cópia: baixa as 3 listas em paralelo e mostra assim que a PRIMEIRA chegar;
+          as outras vão sendo somadas sem travar a tela. */
+    norm(raw){
       const seen = new Set();
-      this._all = raw.map((c,i) => {
-        const code = c.card_set_id || c.card_id || c.id || '';
+      return raw.map(c => {
+        const code = c.card_set_id || c.card_id || c.set_id || c.id || '';
         const img = c.card_image || c.image || c.card_image_url || '';
         const name = (c.card_name || c.name || code).replace(/\s*\(\d{3}\)/, '');
-        return { id: (c.card_image_id || code) + '|' + i, name, code, set: c.set_name || '', img, imgLarge: img, printUrl: img };
-      }).filter(c => c.img && !seen.has(c.img) && seen.add(c.img));
-      this._all.reverse(); // mais recentes primeiro
-      return this._all;
+        return { id: c.card_image_id || img, name, code, set: c.set_name || '', type: (c.card_type || '').toLowerCase(), img, imgLarge: img, printUrl: img, grupo: code || name };
+      }).filter(c => c.img && !seen.has(c.img) && seen.add(c.img)).reverse();
+    },
+    cacheGet(){
+      try { const c = JSON.parse(localStorage.getItem('trevo-op3') || 'null'); return c && c.cards ? c : null; } catch(e){ return null; }
+    },
+    cacheSet(cards){
+      try { localStorage.setItem('trevo-op3', JSON.stringify({ t: Date.now(), cards: cards.map(c => [c.id, c.name, c.code, c.set, c.img, c.type]) })); } catch(e){}
+    },
+    fromCache(c){ return c.cards.map(([id,name,code,set,img,type]) => ({ id, name, code, set, type: type || '', img, imgLarge: img, printUrl: img, grupo: code || name })); },
+    fetchAll(onPart){
+      const base = 'https://optcgapi.com/api/', parts = { sets:[], st:[], promos:[], don:[] };
+      const merge = () => this.norm([...parts.don, ...parts.promos, ...parts.st, ...parts.sets]); // invertido no norm: coleções mais novas primeiro
+      const one = (k, path) => getJSON(base+path).then(d => { parts[k] = d || []; onPart && onPart(merge()); }).catch(() => {});
+      return Promise.all([one('sets','allSetCards/'), one('st','allSTCards/'), one('promos','allPromoCards/'), one('don','allDonCards/')]).then(() => {
+        const all = merge(); if (!all.length) throw new Error('One Piece indisponível');
+        this.cacheSet(all); return all;
+      });
+    },
+    load(){
+      if (this._all) return Promise.resolve(this._all);
+      if (this._loading) return this._loading;
+      const cache = this.cacheGet();
+      if (cache){
+        this._all = this.fromCache(cache);
+        if (Date.now() - cache.t > 864e5) this.fetchAll().then(all => { this._all = all; atualizarSeAberto('onepiece'); }).catch(()=>{});
+        return Promise.resolve(this._all);
+      }
+      this._loading = new Promise((resolve, reject) => {
+        let primeira = true;
+        this.fetchAll(parcial => {
+          this._all = parcial;
+          if (primeira && parcial.length){ primeira = false; resolve(parcial); }
+          else atualizarSeAberto('onepiece');
+        }).then(all => { this._all = all; this._loading = null; if (primeira) resolve(all); else atualizarSeAberto('onepiece'); })
+          .catch(err => { this._loading = null; if (primeira) reject(err); });
+      });
+      return this._loading;
     },
     async search(q, page){
       const all = await this.load();
       const t = q.trim().toLowerCase();
-      const list = t ? all.filter(c => c.name.toLowerCase().includes(t) || c.code.toLowerCase().includes(t)) : all;
+      const tipo = t.match(/^tipo:(.+)$/);
+      const list0 = tipo ? all.filter(c => c.type === tipo[1].trim())
+        : t ? all.filter(c => c.name.toLowerCase().includes(t) || c.code.toLowerCase().includes(t)) : all;
+      const list = juntarVersoes(list0);
       const start = (page-1)*CONFIG.porPagina;
       return { cards: list.slice(start, start+CONFIG.porPagina), more: start+CONFIG.porPagina < list.length };
     },
@@ -446,20 +801,25 @@ const GAMES = {
   pokemon: {
     label: 'Pokémon',
     hint: 'Busque pelo nome em inglês (ex.: Charizard, Pikachu).',
+    atalhos: [['Energias básicas', 'cat:energia-basica'], ['Todas as energias', 'Energy']],
+    basica: /^(Basic )?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$/i,
+    // Pokémon TCG Pocket é só digital (coleções A1, A2, B1, P-A...): não existe carta física pra copiar
+    fisica: c => !/^(A\d|B\d|P-A)/i.test(c.id),
     norm(c){
-      return { id: c.id, name: c.name, code: c.id, set: '', img: c.image + '/low.webp', imgLarge: c.image + '/high.webp', printUrl: c.image + '/high.png' };
+      return { id: c.id, name: c.name, code: c.id, set: '', img: c.image + '/low.webp', imgLarge: c.image + '/high.webp', printUrl: c.image + '/high.png', grupo: 'n:' + c.name.toLowerCase() };
     },
     async search(q, page){
-      const name = q.trim() || 'pikachu';
-      const per = 100; // a TCGdex devolve algumas cartas sem imagem, então pedimos mais e filtramos
+      const soBasica = q.trim() === 'cat:energia-basica';
+      const name = soBasica ? 'Energy' : (q.trim() || 'pikachu');
+      const per = 60; // a TCGdex devolve algumas cartas sem imagem, então pedimos mais e filtramos
       const url = `https://api.tcgdex.net/v2/en/cards?name=${encodeURIComponent(name)}&pagination:page=${page}&pagination:itemsPerPage=${per}`;
       const data = await getJSON(url) || [];
-      const cards = data.filter(c => c.image).map(c => this.norm(c));
+      const cards = data.filter(c => c.image && this.fisica(c) && (!soBasica || this.basica.test(c.name))).map(c => this.norm(c));
       return { cards, more: data.length === per };
     },
     async lookup(name){
       const data = await getJSON(`https://api.tcgdex.net/v2/en/cards?name=${encodeURIComponent(name.trim())}&pagination:itemsPerPage=20`) || [];
-      const withImg = data.filter(c => c.image);
+      const withImg = data.filter(c => c.image && this.fisica(c));
       const exact = withImg.find(c => c.name.toLowerCase() === name.trim().toLowerCase());
       const c = exact || withImg[0];
       return c ? this.norm(c) : null;
@@ -469,14 +829,23 @@ const GAMES = {
   magic: {
     label: 'Magic',
     hint: 'Busque pelo nome em inglês. Aceita a sintaxe do Scryfall (ex.: t:dragon c:r).',
+    atalhos: [['Terrenos básicos', 't:basic unique:art'], ['Fichas (tokens)', 't:token'], ['Duas faces', 'is:dfc']],
     norm(c){
       const f = c.image_uris || (c.card_faces && c.card_faces[0].image_uris) || {};
-      return { id: c.id, name: c.name, code: (c.set||'').toUpperCase() + ' ' + (c.collector_number||''), set: c.set_name || '', img: f.normal || f.small, imgLarge: f.large || f.normal, printUrl: f.png || f.large || f.normal };
+      // carta de duas faces (transformar/modal): o verso também precisa ser impresso, porque o verso da proxy é o da Trevo
+      const v = !c.image_uris && c.card_faces && c.card_faces[1] && c.card_faces[1].image_uris;
+      return { id: c.id, name: c.name, code: (c.set||'').toUpperCase() + ' ' + (c.collector_number||''), set: c.set_name || '',
+        img: f.normal || f.small, imgLarge: f.large || f.normal, printUrl: f.png || f.large || f.normal, thumb: f.small || f.normal,
+        grupo: c.oracle_id || (c.card_faces && c.card_faces[0].oracle_id) || c.name,
+        back: v ? (v.png || v.large || v.normal) : null, backView: v ? (v.large || v.normal) : null };
     },
     async search(q, page){
       const query = q.trim() || 'f:commander';
       const order = q.trim() ? 'name' : 'edhrec';
-      const data = await getJSON(`https://api.scryfall.com/cards/search?q=${encodeURIComponent(query)}&order=${order}&page=${page}`);
+      const extras = /t:token|is:token/.test(query) ? '&include_extras=true' : '';
+      // unique=art: uma entrada por arte diferente; o site junta as artes da mesma carta (oracle_id)
+      const uniq = /unique:/.test(query) ? '' : '&unique=art';
+      const data = await getJSON(`https://api.scryfall.com/cards/search?q=${encodeURIComponent(query)}&order=${order}&page=${page}${extras}${uniq}`);
       if (!data) return { cards: [], more: false };
       return { cards: data.data.map(c => this.norm(c)).filter(c => c.img), more: !!data.has_more };
     },
@@ -491,10 +860,11 @@ const GAMES = {
   riftbound: {
     label: 'Riftbound',
     hint: 'Busque pelo nome do campeão ou da carta (ex.: Jinx).',
+    atalhos: [['Runas', 'rune']],
     norm(c){
       const img = (c.media && c.media.image_url) || '';
       const land = c.orientation === 'landscape';
-      return { id: c.id, name: c.name, code: c.riftbound_id || c.public_code || '', set: (c.set && (c.set.label || c.set.set_id)) || '', img, imgLarge: img, printUrl: img, land };
+      return { id: c.id, name: c.name, code: c.riftbound_id || c.public_code || '', set: (c.set && (c.set.label || c.set.set_id)) || '', img, imgLarge: img, printUrl: img, land, grupo: 'n:' + (c.name || '').toLowerCase() };
     },
     items(data){ return Array.isArray(data) ? data : (data && (data.items || data.data || data.results)) || []; },
     async search(q, page){
@@ -519,12 +889,20 @@ const GAMES = {
 /* =========================================================
    3. PRODUTOS_3D (exemplo, substituir pelos produtos reais)
    ========================================================= */
-const PRODUTOS_3D = [1,2,3,4,5,6].map(n => ({
+const PRODUTOS_EXEMPLO = [1,2,3,4,5,6].map(n => ({
   id: 'p3d-' + n,
   name: 'Produto 3D ' + String(n).padStart(2,'0'),
   price: 30 + n*5,                       // VALOR DE EXEMPLO
   variants: ['Variação A','Variação B','Variação C']
 }));
+// produtos criados pela calculadora do painel ("Usar na loja") entram antes dos exemplos
+let PRODUTOS_3D = PRODUTOS_EXEMPLO;
+function carregarProdutos(){
+  let proprios = [];
+  try { proprios = JSON.parse(localStorage.getItem('trevo-produtos3d') || '[]'); } catch(e){}
+  PRODUTOS_3D = [...proprios.map(p => ({ ...p, proprio:true })), ...PRODUTOS_EXEMPLO];
+}
+carregarProdutos();
 
 /* =========================================================
    4. CARRINHO
@@ -549,7 +927,7 @@ const Cart = {
   count(){ return this.items.reduce((s,i)=>s+i.qty,0); },
   proxies(){ return this.items.filter(i=>i.type==='proxy'); },
   prints(){ return this.items.filter(i=>i.type==='3d'); },
-  nProxies(){ return this.proxies().reduce((s,i)=>s+i.qty,0); },
+  nProxies(){ return this.proxies().reduce((s,i)=>s+i.qty*(i.back ? 2 : 1),0); }, // carta de duas faces ocupa 2 espaços
   totalProxies(){ return folhas(this.nProxies()) * CONFIG.precoFolha; },
   totalPrints(){ return this.prints().reduce((s,i)=>s+i.qty*i.price,0); },
   total(){ return this.totalProxies() + this.totalPrints(); },
@@ -560,7 +938,7 @@ function proxyKey(game, card){ return 'p:' + game + ':' + card.id; }
 function addProxy(game, card, qty=1){
   const key = proxyKey(game,card);
   const novo = !Cart.find(key);
-  Cart.add({ key, type:'proxy', game, name: card.name, code: card.code, img: card.img, printUrl: card.printUrl || card.imgLarge || card.img }, qty);
+  Cart.add({ key, type:'proxy', game, name: card.name, code: card.code, img: card.img, printUrl: card.printUrl || card.imgLarge || card.img, back: card.back || null, backView: card.backView || null }, qty);
   if (novo) medirImagem(key);
 }
 
@@ -620,7 +998,7 @@ function lineHTML(i){
     ? `<img src="${esc(i.img)}" alt="" loading="lazy">`
     : `<div class="ph sq"></div>`;
   const meta = i.type==='proxy'
-    ? `${esc(GAMES[i.game]?.label||'')}${i.code ? ' · '+esc(i.code) : ''}`
+    ? `${esc(GAMES[i.game]?.label||'')}${i.code ? ' · '+esc(i.code) : ''}${i.back ? ' · frente e verso' : ''}`
     : `${esc(i.variant)} · ${CONFIG.moeda(i.price)}`;
   return `<div class="line">
     ${thumb}
@@ -631,6 +1009,31 @@ function lineHTML(i){
       <button data-inc="${esc(i.key)}" aria-label="Aumentar">+</button>
     </div>
   </div>`;
+}
+
+/* todas as cartas do pedido na ordem em que vão pra folha (por jogo, frente e verso de DFC em sequência) */
+function slotsFolha(){
+  const out = [];
+  Object.keys(GAMES).forEach(g => Cart.proxies().filter(i => i.game === g).forEach(i => {
+    for (let n = 0; n < i.qty; n++){
+      out.push({ img: i.img, print: i.printUrl || i.img, name: i.name, key: i.key });
+      if (i.back) out.push({ img: i.backView || i.back, print: i.back, name: i.name + ' (verso)', key: i.key });
+    }
+  }));
+  return out;
+}
+function previaFolhas(){
+  const slots = slotsFolha(), per = CONFIG.cartasPorFolha, nF = folhas(slots.length);
+  let h = '';
+  for (let f = 0; f < nF; f++){
+    const pg = slots.slice(f*per, f*per + per);
+    h += `<figure class="sp"><div class="sp-grid">${Array.from({length: per}, (_, j) => pg[j]
+      ? `<div><img src="${esc(safeUrl(pg[j].img))}" alt="${esc(pg[j].name)}" loading="lazy"></div>`
+      : `<div class="vaga"></div>`).join('')}</div><figcaption>Folha ${f+1} · ${pg.length} de ${per}</figcaption></figure>`;
+  }
+  const verso = safeUrl(CONFIG.versoImg);
+  h += `<figure class="sp"><div class="sp-grid">${Array.from({length: per}, () => verso ? `<div><img src="${esc(verso)}" alt="" loading="lazy"></div>` : `<div class="vs"></div>`).join('')}</div><figcaption>Verso de todas as folhas${verso ? '' : ' <span class="pending">arte pendente</span>'}</figcaption></figure>`;
+  return `<h3>Prévia das folhas</h3><div class="sheet-prev">${h}</div>`;
 }
 
 function sheetViz(n){
@@ -662,13 +1065,14 @@ function renderCart(){
     });
   }
   if (pr.length) html += `<h3>Impressão 3D</h3>` + pr.map(lineHTML).join('');
+  if (px.length) html += previaFolhas();
   body.innerHTML = html;
+  Compartilhar.preparar();
 
   const nPx = Cart.nProxies(), nF = folhas(nPx), livres = nF*CONFIG.cartasPorFolha - nPx;
   foot.innerHTML = `
     ${nPx ? `<div class="sheets">
       <div class="sheets-row"><span>${nPx} ${nPx===1?'carta':'cartas'} = ${nF} ${nF===1?'folha':'folhas'}</span><span>${CONFIG.moeda(Cart.totalProxies())}</span></div>
-      <div class="sheet-viz" aria-hidden="true">${sheetViz(nPx)}</div>
       ${livres ? `<div class="sheets-free">Ainda cabem <strong>${livres}</strong> ${livres===1?'carta':'cartas'} na última folha sem mudar o preço.</div>` : `<div class="sheets-free">Folhas completas.</div>`}
       <div class="sub" style="margin-top:4px"><span>${CONFIG.moeda(CONFIG.precoFolha)} por folha de até ${CONFIG.cartasPorFolha} cartas</span></div>
     </div>` : ''}
@@ -676,6 +1080,7 @@ function renderCart(){
     <div class="total"><span>Total estimado</span><span>${CONFIG.moeda(Cart.total())}</span></div>
     <div><span class="pending">valores de exemplo</span></div>
     <button class="btn solid" id="checkout">Enviar pedido pelo WhatsApp</button>
+    <button class="btn" id="shareOrder">Compartilhar pedido</button>
     <button class="btn" id="copyOrder">Copiar pedido</button>
     <button class="btn" id="clearCart" style="border-color:transparent">Esvaziar carrinho</button>`;
 }
@@ -691,8 +1096,9 @@ function orderText(){
       gi.forEach(i => {
         const q = qualidade(i);
         const aviso = q.nivel === 'ok' ? '' : (q.nivel === 'baixa' || q.nivel === 'erro' ? ' ⚠ ' : ' · ') + q.texto;
-        lines.push(`${i.qty}x ${i.name}${i.code ? ' ('+i.code+')' : ''}${aviso}`);
+        lines.push(`${i.qty}x ${i.name}${i.code ? ' ('+i.code+')' : ''}${i.back ? ' [frente e verso: 2 cartas cada]' : ''}${aviso}`);
         if (i.printUrl) lines.push(i.printUrl);
+        if (i.back) lines.push('verso: ' + i.back);
       });
     });
     lines.push('');
@@ -708,6 +1114,7 @@ function orderText(){
   if (baixas) lines.push(`Atenção: ${baixas} carta(s) com imagem abaixo do ideal pra impressão (marcadas acima).`);
   if (nPx) lines.push(`Proxies: ${nPx} cartas em ${folhas(nPx)} folha(s) de até ${CONFIG.cartasPorFolha}`);
   lines.push(`Total estimado: ${CONFIG.moeda(Cart.total())}`);
+  if (Compartilhar.link) lines.push('', 'Pedido no site (abre com todas as cartas):', Compartilhar.link);
   return lines.join('\n');
 }
 
@@ -723,6 +1130,7 @@ document.addEventListener('click', e => {
     navigator.clipboard?.writeText(orderText()).then(()=>toast('Pedido copiado')).catch(()=>toast('Não deu pra copiar'));
   }
   if (t.id === 'clearCart'){ Cart.items = []; Cart.changed(); }
+  if (t.id === 'shareOrder') Compartilhar.enviar();
 });
 
 const drawer = $('#drawer'), scrim = $('#scrim');
@@ -736,30 +1144,50 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.cla
 /* =========================================================
    5. UI PROXIES
    ========================================================= */
-const state = { game: 'onepiece', q: '', page: 1, cards: [], loading: false, reqId: 0 };
+const state = { game: 'onepiece', q: '', page: 1, cards: [], grupos: [], sel: {}, loading: false, reqId: 0 };
+const versaoSel = g => g.vs.find(v => v.id === state.sel[g.k]) || g.vs[0];
+const qtdGrupo = g => g.vs.reduce((s, v) => s + Cart.qtyOf(proxyKey(state.game, v)), 0);
 
 function renderTabs(){
   $('#gameTabs').innerHTML = Object.entries(GAMES).map(([k,g]) =>
     `<button class="tab" role="tab" aria-selected="${k===state.game}" data-game="${k}">${esc(g.label)}</button>`).join('');
-  $('#hint').textContent = GAMES[state.game].hint;
+  const g = GAMES[state.game];
+  $('#hint').textContent = g.hint;
+  renderSubtabs();
+}
+function renderSubtabs(){
+  const g = GAMES[state.game];
+  if (!g.atalhos){ $('#subTabs').innerHTML = ''; return; }
+  const ativo = g.atalhos.some(([,q]) => q === state.q) ? state.q : '';
+  $('#subTabs').innerHTML = [['Todas', ''], ...g.atalhos].map(([rot,q]) =>
+    `<button type="button" class="chip" data-atalho="${esc(q)}" aria-pressed="${q === ativo}">${esc(rot)}</button>`).join('');
 }
 $('#gameTabs').addEventListener('click', e => {
   const b = e.target.closest('[data-game]'); if (!b || b.dataset.game === state.game) return;
-  state.game = b.dataset.game; state.q = ''; $('#q').value = '';
+  state.game = b.dataset.game; state.q = ''; $('#q').value = ''; state.sel = {};
   $('#pasteReport').innerHTML = ''; $('#pasteStatus').textContent = '';
   renderTabs(); runSearch();
 });
 
-function cardHTML(c){
-  const q = Cart.qtyOf(proxyKey(state.game, c));
-  return `<div class="card" data-id="${esc(c.id)}">
-    <button class="card-img${c.land ? ' land':''}" data-open="${esc(c.id)}" aria-label="Ver ${esc(c.name)}">
-      <img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">
+function cardHTML(g, gi){
+  const c = versaoSel(g), q = qtdGrupo(g), n = g.vs.length, MAX = 5;
+  // mostra até 5 artes; se a escolhida estiver além disso, ela entra no lugar da última
+  let vis = g.vs.slice(0, n > MAX ? MAX - 1 : MAX);
+  if (!vis.includes(c)) vis[vis.length - 1] = c;
+  const arts = n > 1 ? `<div class="arts" role="group" aria-label="Artes de ${esc(c.name)}">
+      <span class="arts-lbl">${n} artes</span>
+      ${vis.map(v => `<button type="button" class="art" data-art="${gi}" data-v="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.code)}${v.set ? ' · '+esc(v.set) : ''}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy" decoding="async"></button>`).join('')}
+      ${n > vis.length ? `<button type="button" class="art-more" data-open="${gi}" aria-label="Ver todas as ${n} artes">+${n - vis.length}</button>` : ''}
+    </div>` : '';
+  return `<div class="card" data-g="${gi}">
+    <button class="card-img${c.land ? ' land':''}" data-open="${gi}" aria-label="Ver ${esc(c.name)}">
+      <img src="${esc(c.img)}" alt="${esc(c.name)}" ${gi < 6 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
       ${q ? `<span class="card-qty">${q}</span>` : ''}
     </button>
     <p class="card-name">${esc(c.name)}</p>
     <p class="card-meta">${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}</p>
-    <button class="card-add" data-add="${esc(c.id)}">+ Adicionar</button>
+    ${arts}
+    <button class="card-add" data-add="${gi}">+ Adicionar</button>
   </div>`;
 }
 
@@ -773,13 +1201,23 @@ function renderResults(){
     box.innerHTML = `<div class="state"><strong>Nenhuma carta encontrada.</strong>Tente outro nome ou confira a grafia.</div>`;
     return;
   }
-  box.innerHTML = `<div class="grid">${state.cards.map(cardHTML).join('')}</div>`;
+  state.grupos = agrupar(state.cards);
+  box.innerHTML = `<div class="grid">${state.grupos.map((g, i) => cardHTML(g, i)).join('')}</div>`;
+}
+
+/* quando chega mais dado em segundo plano: só redesenha se o usuário ainda está no começo da lista dessa aba */
+function atualizarSeAberto(game){
+  if (state.game !== game || state.page !== 1 || state.loading) return;
+  GAMES[game].search(state.q, 1).then(({cards, more}) => {
+    if (state.game !== game || state.page !== 1) return;
+    state.cards = cards; renderResults(); $('#loadMore').hidden = !more;
+  }).catch(()=>{});
 }
 
 function refreshBadges(){
   document.querySelectorAll('#results .card').forEach(el => {
-    const c = state.cards.find(x => x.id === el.dataset.id); if (!c) return;
-    const q = Cart.qtyOf(proxyKey(state.game, c)), btn = el.querySelector('.card-img');
+    const g = state.grupos[+el.dataset.g]; if (!g) return;
+    const q = qtdGrupo(g), btn = el.querySelector('.card-img');
     let b = btn.querySelector('.card-qty');
     if (q){ if (!b){ b = document.createElement('span'); b.className = 'card-qty'; btn.appendChild(b); } b.textContent = q; }
     else if (b) b.remove();
@@ -806,32 +1244,54 @@ async function runSearch(append=false){
   }
 }
 
-$('#searchForm').addEventListener('submit', e => { e.preventDefault(); state.q = $('#q').value; runSearch(); });
-$('#loadMore').onclick = () => { state.page++; runSearch(true); };
+$('#subTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-atalho]'); if (!b) return;
+  const q = b.dataset.atalho;
+  state.q = q; $('#q').value = q.startsWith('cat:') ? '' : q;
+  renderSubtabs(); runSearch();
+});
+$('#searchForm').addEventListener('submit', e => { e.preventDefault(); state.q = $('#q').value; renderSubtabs(); runSearch(); });
+$('#loadMore').onclick = () => { if (state.loading) return; state.page++; runSearch(true); };
+if ('IntersectionObserver' in window){
+  const obsMais = new IntersectionObserver(es => { if (es[0].isIntersecting && !$('#loadMore').hidden && !state.loading) $('#loadMore').click(); }, { rootMargin: '600px' });
+  obsMais.observe($('#loadMore'));
+}
 
 $('#results').addEventListener('click', e => {
   const add = e.target.closest('[data-add]');
   const open = e.target.closest('[data-open]');
-  if (add){
-    const c = state.cards.find(x => x.id === add.dataset.add);
-    if (c){ addProxy(state.game, c); avisoCarrinho(c.name, 1, c.img, document.querySelector(`[data-add="${CSS.escape(c.id)}"]`)); }
+  const art = e.target.closest('[data-art]');
+  if (art){
+    const gi = +art.dataset.art, g = state.grupos[gi]; if (!g) return;
+    state.sel[g.k] = art.dataset.v;
+    const el = art.closest('.card'); el.outerHTML = cardHTML(g, gi);
+    const novo = document.querySelector(`#results [data-g="${gi}"] [data-v="${CSS.escape(art.dataset.v)}"]`); if (novo) novo.focus();
+  } else if (add){
+    const g = state.grupos[+add.dataset.add]; if (!g) return;
+    const c = versaoSel(g);
+    addProxy(state.game, c); avisoCarrinho(c.name, 1, c.img, document.querySelector(`#results [data-add="${add.dataset.add}"]`));
   } else if (open){
-    const c = state.cards.find(x => x.id === open.dataset.open);
-    if (c) openModal(c);
+    const g = state.grupos[+open.dataset.open];
+    if (g) openModal(g);
   }
 });
 
 /* modal */
 const modal = $('#cardModal');
-function openModal(c){
-  let qty = 1;
+function openModal(g){
+  let qty = 1, c = versaoSel(g);
+  const gi = state.grupos.indexOf(g);
   const draw = () => {
+    const versoes = g.vs.length > 1 ? `<p style="margin:0 0 6px;font-weight:600">Escolha a arte <span class="hint">(${g.vs.length})</span></p>
+        <div class="versoes" role="group" aria-label="Artes disponíveis">${g.vs.map((v, i) => `<button type="button" class="art" data-mv="${esc(v.id)}" aria-pressed="${v === c}" aria-label="Arte ${esc(v.code)}${v.set ? ' · '+esc(v.set) : ''}${i === 0 ? ' (padrão)' : ''}"><img src="${esc(v.thumb || v.img)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
     const inCart = Cart.qtyOf(proxyKey(state.game, c));
     $('#modalBody').innerHTML = `
       <div class="big"><img src="${esc(c.imgLarge || c.img)}" alt="${esc(c.name)}"></div>
       <div>
         <h2>${esc(c.name)}</h2>
         <p class="meta">${esc(GAMES[state.game].label)} · ${esc(c.code)}${c.set ? ' · '+esc(c.set) : ''}</p>
+        ${versoes}
+        ${c.back ? `<p class="hint" style="margin:-8px 0 14px">Carta de duas faces: o verso entra como uma carta a mais na folha. <a href="${esc(c.backView)}" target="_blank" rel="noopener">Ver verso</a></p>` : ''}
         <p style="margin:0 0 6px;font-weight:600">Quantidade</p>
         <div class="prod-row" style="margin-bottom:18px">
           <div class="stepper"><button id="mDec" aria-label="Diminuir">−</button><span>${qty}</span><button id="mInc" aria-label="Aumentar">+</button></div>
@@ -844,6 +1304,11 @@ function openModal(c){
     $('#mDec').onclick = () => { qty = Math.max(1, qty-1); draw(); };
     $('#mInc').onclick = () => { qty++; draw(); };
     $('#mAdd').onclick = () => { addProxy(state.game, c, qty); modal.close(); avisoCarrinho(c.name, qty, c.img); };
+    $('#modalBody').querySelectorAll('[data-mv]').forEach(b => b.onclick = () => {
+      c = g.vs.find(v => v.id === b.dataset.mv) || c; state.sel[g.k] = c.id; draw();
+      const el = document.querySelector(`#results [data-g="${gi}"]`); if (el) el.outerHTML = cardHTML(g, gi);
+      const nb = $('#modalBody').querySelector(`[data-mv="${CSS.escape(c.id)}"]`); if (nb) nb.focus();
+    });
   };
   draw();
   modal.showModal();
@@ -910,7 +1375,7 @@ function render3D(){
     <div class="prod">
       <div class="prod-img">foto pendente</div>
       <h3>${esc(p.name)}</h3>
-      <div class="price">${CONFIG.moeda(p.price)} <span class="pending">exemplo</span></div>
+      <div class="price">${CONFIG.moeda(p.price)} ${p.proprio ? '' : '<span class="pending">exemplo</span>'}</div>
       <div class="prod-row">
         <label class="sr-only" for="v-${p.id}">Variação</label>
         <select id="v-${p.id}">${p.variants.map(v=>`<option>${esc(v)}</option>`).join('')}</select>
@@ -943,7 +1408,7 @@ function renderFiles(){
       <img src="${esc(i.img)}" alt="">
       <div><div class="file-name">${esc(i.name)}</div><span class="q ${q.nivel === '?' ? '' : q.nivel}">${esc(q.texto)}</span></div>
       <button class="btn" type="button" data-dl="${esc(i.key)}">Baixar</button>
-    </div>`;
+    </div>${i.back ? `<p class="hint" style="margin:-4px 0 6px 56px"><a href="${esc(i.back)}" target="_blank" rel="noopener">Abrir o verso de ${esc(i.name)}</a></p>` : ''}`;
   }).join('') + (px.length > 1 ? `<div class="paste-actions"><button class="btn" type="button" id="dlAll">Baixar todas (${px.length})</button></div>` : '')
     + `<div class="hint" id="dlReport" style="margin-top:10px"></div>`
     + `<p class="hint" style="margin-top:10px">Se a imagem abrir numa aba em vez de baixar, é a fonte que não permite o download direto: é só salvar a imagem que abriu.</p>`;
@@ -986,6 +1451,15 @@ $('#fileList').addEventListener('click', async e => {
 function abrirPainel(){
   $('#openAdmin').click();
 }
+function abaPainel(nome){
+  document.querySelectorAll('.adm-tab').forEach(t => { t.setAttribute('aria-selected', t.dataset.panel === nome); if (t.dataset.panel === nome) t.scrollIntoView({ block:'nearest', inline:'nearest' }); });
+  document.querySelectorAll('.adm-panel').forEach(p => p.hidden = p.dataset.panel !== nome);
+  if (nome === 'projetos') Calc.renderProjetos();
+  if (nome === 'cadastros') Calc.renderCadastros();
+  if (nome === 'calc') Calc.render();
+  $('.adm-body').scrollTop = 0;
+}
+document.querySelector('.adm-tabs').addEventListener('click', e => { const t = e.target.closest('.adm-tab'); if (t) abaPainel(t.dataset.panel); });
 $('#openAdmin').onclick = () => {
   Cart.proxies().forEach(i => { if (!i.res) medirImagem(i.key).then(renderFiles); });
   renderFiles();
@@ -993,6 +1467,8 @@ $('#openAdmin').onclick = () => {
   $('#cfgPorFolha').value = CONFIG.cartasPorFolha;
   $('#cfgWhats').value = CONFIG.whatsapp;
   $('#cfgLink').value = CONFIG.linkFerramenta;
+  $('#cfgVerso').value = CONFIG.versoImg;
+  Gerador.sync();
   adminPreview(); adminModal.showModal();
 };
 ['cfgPreco','cfgPorFolha'].forEach(id => $('#'+id).addEventListener('input', adminPreview));
@@ -1003,15 +1479,405 @@ $('#adminForm').addEventListener('submit', e => {
   CONFIG.cartasPorFolha = Math.min(9, Math.max(1, parseInt($('#cfgPorFolha').value,10) || 9));
   CONFIG.whatsapp = $('#cfgWhats').value.replace(/\D/g,'');
   CONFIG.linkFerramenta = $('#cfgLink').value.trim();
+  CONFIG.versoImg = safeUrl($('#cfgVerso').value.trim());
   try { localStorage.setItem('trevo-config', JSON.stringify(Object.fromEntries(AJUSTAVEIS.map(k=>[k,CONFIG[k]])))); } catch(err){}
-  renderCart(); setupToolLink(); adminModal.close(); toast('Valores salvos');
+  renderCart(); setupToolLink(); toast('Valores salvos');
 });
 $('#resetAdmin').onclick = () => { try { localStorage.removeItem('trevo-config'); } catch(e){} location.reload(); };
 
+
+/* =========================================================
+   5b. GERADOR DE FOLHAS (página pronta pra imprimir, tamanho real)
+   ========================================================= */
+const Gerador = {
+  PAPEL: { a4: [210, 297], carta: [215.9, 279.4] },
+  sync(){
+    const tem = !!safeUrl(CONFIG.versoImg);
+    $('#gVerso').disabled = !tem; if (!tem) $('#gVerso').checked = false;
+    $('#gVersoHint').innerHTML = tem ? 'As páginas de verso saem espelhadas, pra bater com a frente na impressão frente e verso.'
+      : 'Pra ativar as páginas de verso, coloque o link da imagem do verso na aba Loja e proxies.';
+  },
+  html(){
+    const slots = slotsFolha(), per = CONFIG.cartasPorFolha, cols = 3, rows = Math.ceil(per / cols);
+    const [PW, PH] = this.PAPEL[$('#gPapel').value] || this.PAPEL.a4;
+    const gap = +$('#gGap').value || 0, W = 63, H = 88;
+    const gw = cols*W + (cols-1)*gap, gh = rows*H + (rows-1)*gap, x0 = (PW-gw)/2, y0 = (PH-gh)/2;
+    const marcas = $('#gMarcas').checked, verso = $('#gVerso').checked ? safeUrl(CONFIG.versoImg) : '';
+    const mm = v => v.toFixed(2) + 'mm';
+    // marcas de corte: tracinhos na margem, alinhados com as bordas de cada carta
+    const xs = [], ys = [];
+    for (let c = 0; c < cols; c++){ xs.push(x0 + c*(W+gap)); xs.push(x0 + c*(W+gap) + W); }
+    for (let r = 0; r < rows; r++){ ys.push(y0 + r*(H+gap)); ys.push(y0 + r*(H+gap) + H); }
+    const L = 5, tk = [...new Set(xs.map(v => v.toFixed(2)))].map(v => `<i style="left:${v}mm;top:${mm(y0-L-1)};height:${L}mm"></i><i style="left:${v}mm;top:${mm(y0+gh+1)};height:${L}mm"></i>`).join('')
+      + [...new Set(ys.map(v => v.toFixed(2)))].map(v => `<i style="top:${v}mm;left:${mm(x0-L-1)};width:${L}mm;height:0;border-top:.2mm solid #000;border-left:0"></i><i style="top:${v}mm;left:${mm(x0+gw+1)};width:${L}mm;height:0;border-top:.2mm solid #000;border-left:0"></i>`).join('');
+    const pagina = (imgs, rot) => `<section class="pg"><div class="g">${imgs.map(u => u ? `<img src="${esc(u)}" alt="">` : '<span></span>').join('')}</div>${marcas ? tk : ''}<p class="rot">${esc(rot)}</p></section>`;
+    const nF = folhas(slots.length); let pgs = '';
+    for (let f = 0; f < nF; f++){
+      const pg = slots.slice(f*per, f*per + per);
+      const frente = Array.from({length: rows*cols}, (_, j) => j < per && pg[j] ? safeUrl(pg[j].print) : '');
+      pgs += pagina(frente, `Trevo · folha ${f+1} de ${nF} · frente`);
+      if (verso){
+        // espelha cada linha: a carta da esquerda na frente fica na direita do verso
+        const tras = Array.from({length: rows*cols}, (_, j) => { const r = Math.floor(j/cols), c = cols-1 - j%cols; return frente[r*cols + c] ? verso : ''; });
+        pgs += pagina(tras, `Trevo · folha ${f+1} de ${nF} · verso`);
+      }
+    }
+    const baixas = Cart.proxies().filter(i => ['baixa','media','erro'].includes(qualidade(i).nivel));
+    const op = Cart.proxies().some(i => i.game === 'onepiece');
+    const avisos = [
+      baixas.length ? `${baixas.length} carta(s) com imagem abaixo de 300 dpi: ${baixas.map(i => esc(i.name)).join(', ')}.` : '',
+      op ? 'As imagens de One Piece da fonte atual vêm com a marca "SAMPLE".' : ''
+    ].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Folhas Trevo · ${slots.length} cartas</title><style>
+@page{size:${PW}mm ${PH}mm;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#e9e7e1;font-family:system-ui,sans-serif;color:#141414}
+.bar{position:sticky;top:0;z-index:2;background:#141414;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;font-size:15px}
+.bar button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px;background:#fff;color:#141414;cursor:pointer}
+.bar ul{margin:4px 0 0;padding-left:18px;color:#f3d28b;font-size:14px}
+.pg{width:${PW}mm;height:${PH}mm;position:relative;background:#fff;margin:16px auto;overflow:hidden;break-after:page;page-break-after:always}
+.g{position:absolute;left:${mm(x0)};top:${mm(y0)};display:grid;grid-template-columns:repeat(${cols},${W}mm);grid-auto-rows:${H}mm;gap:${gap}mm}
+.g img{width:${W}mm;height:${H}mm;object-fit:cover;display:block}
+.pg i{position:absolute;width:0;border-left:.2mm solid #000}
+.rot{position:absolute;bottom:3mm;left:0;right:0;text-align:center;font-size:8pt;color:#888;margin:0}
+@media print{body{background:#fff}.bar{display:none}.pg{margin:0;box-shadow:none}}
+</style></head><body>
+<div class="bar"><div><strong>${slots.length} cartas em ${nF} folha(s)${verso ? ' + verso' : ''}</strong><br>Imprima em tamanho real: escala 100%, sem "ajustar à página". Espere as imagens carregarem antes.${avisos ? `<ul>${avisos}</ul>` : ''}</div><button onclick="print()">Imprimir ou salvar PDF</button></div>
+${pgs}</body></html>`;
+  },
+  abrir(){
+    if (!Cart.proxies().length){ toast('Carrinho sem proxies', { sub: 'Abra o link do pedido ou adicione cartas' }); return; }
+    const w = window.open('', '_blank');
+    if (!w){ toast('O navegador bloqueou a nova aba', { sub: 'Libere pop-ups pra este site' }); return; }
+    w.document.open(); w.document.write(this.html()); w.document.close();
+  }
+};
+$('#gGerar').onclick = () => Gerador.abrir();
+
+/* =========================================================
+   5c. PEDIDO COMPARTILHÁVEL (o carrinho vira um link)
+   ========================================================= */
+const Compartilhar = {
+  link: '', _sig: '',
+  b64(bytes){ let s = ''; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  unb64(t){ const s = atob(t.replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(s, c => c.charCodeAt(0)); },
+  async codificar(items){
+    const enx = items.map(i => i.type === 'proxy'
+      ? ['p', i.game, i.key.split(':').slice(2).join(':'), i.name, i.code || '', i.img, i.printUrl || '', i.back || '', i.backView || '', i.qty]
+      : ['3', i.key, i.name, i.variant, i.qty]);
+    const bytes = new TextEncoder().encode(JSON.stringify(enx));
+    if ('CompressionStream' in window){
+      const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer();
+      return 'z' + this.b64(new Uint8Array(buf));
+    }
+    return 'j' + this.b64(bytes);
+  },
+  async decodificar(code){
+    let bytes = this.unb64(code.slice(1));
+    if (code[0] === 'z') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    const arr = JSON.parse(new TextDecoder().decode(bytes));
+    const qtd = v => Math.min(99, Math.max(1, parseInt(v, 10) || 1));
+    // o link pode ter vindo de qualquer lugar: só aceita jogos e produtos que existem e imagens https
+    return arr.map(r => {
+      if (r[0] === 'p' && GAMES[r[1]] && safeUrl(r[5])){
+        return { key: 'p:' + r[1] + ':' + String(r[2]).slice(0, 200), type:'proxy', game: r[1], name: String(r[3]).slice(0, 120), code: String(r[4]).slice(0, 40),
+          img: safeUrl(r[5]), printUrl: safeUrl(r[6]) || safeUrl(r[5]), back: safeUrl(r[7]) || null, backView: safeUrl(r[8]) || null, qty: qtd(r[9]) };
+      }
+      if (r[0] === '3'){
+        const [, pid, variant] = String(r[1]).split(':'), p = PRODUTOS_3D.find(x => x.id === pid);
+        if (p && p.variants.includes(variant)) return { key: '3d:' + pid + ':' + variant, type:'3d', name: p.name, variant, price: p.price, qty: qtd(r[4]) };
+      }
+      return null;
+    }).filter(Boolean);
+  },
+  async preparar(){
+    const sig = JSON.stringify(Cart.items.map(i => [i.key, i.qty]));
+    if (sig === this._sig) return;
+    this._sig = sig;
+    if (!Cart.items.length){ this.link = ''; return; }
+    try { const c = await this.codificar(Cart.items); if (sig === this._sig) this.link = location.origin + location.pathname + '#pedido=' + c; }
+    catch(e){ this.link = ''; }
+  },
+  async enviar(){
+    await this.preparar();
+    if (!this.link){ toast('Não deu pra gerar o link'); return; }
+    const n = Cart.nProxies();
+    const texto = `Pedido Trevo: ${n ? `${n} cartas em ${folhas(n)} folha(s)` : Cart.count() + ' itens'}. Abre pra ver e juntar as suas:`;
+    if (navigator.share){ try { await navigator.share({ title: 'Pedido Trevo', text: texto, url: this.link }); return; } catch(e){ if (e && e.name === 'AbortError') return; } }
+    navigator.clipboard?.writeText(this.link).then(() => toast('Link do pedido copiado', { sub: 'Quem abrir pode juntar as cartas ao próprio carrinho' })).catch(() => prompt('Copie o link do pedido:', this.link));
+  },
+  recebido: [],
+  async abrirDoLink(){
+    const m = location.hash.match(/^#pedido=([zj][A-Za-z0-9_-]+)$/); if (!m) return;
+    try { this.recebido = await this.decodificar(m[1]); } catch(e){ this.recebido = []; }
+    const limpar = () => history.replaceState(null, '', location.pathname + location.search);
+    if (!this.recebido.length){ limpar(); toast('Link de pedido inválido ou incompleto'); return; }
+    const px = this.recebido.filter(i => i.type === 'proxy');
+    const n = px.reduce((s, i) => s + i.qty*(i.back ? 2 : 1), 0), n3 = this.recebido.filter(i => i.type === '3d').reduce((s, i) => s + i.qty, 0);
+    $('#shareBody').innerHTML = `<p style="margin:0">${n ? `<strong>${n} ${n === 1 ? 'carta' : 'cartas'}</strong> (${folhas(n)} ${folhas(n) === 1 ? 'folha' : 'folhas'})` : ''}${n && n3 ? ' e ' : ''}${n3 ? `<strong>${n3} ${n3 === 1 ? 'item' : 'itens'} de impressão 3D</strong>` : ''}.</p>
+      <div class="share-thumbs">${px.slice(0, 18).map(i => `<img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">`).join('')}${px.length > 18 ? `<span class="hint" style="align-self:center;margin:0">+${px.length - 18}</span>` : ''}</div>
+      <p class="hint" style="margin:0 0 4px">${Cart.items.length ? `Seu carrinho já tem ${Cart.count()} ${Cart.count() === 1 ? 'item' : 'itens'}. "Juntar" soma tudo; "Abrir só esse" troca o seu carrinho por este pedido.` : 'Juntar soma ao seu carrinho, que está vazio.'}</p>`;
+    const dlg = $('#shareModal');
+    const fechar = () => { dlg.close(); limpar(); };
+    $('#shareJuntar').onclick = () => { this.recebido.forEach(i => { const ex = Cart.find(i.key); if (ex) ex.qty += i.qty; else Cart.items.push({...i}); }); Cart.changed(); fechar(); this.medirTudo(); toast('Pedido juntado ao carrinho', { cart: true }); };
+    $('#shareSo').onclick = () => { Cart.items = this.recebido.map(i => ({...i})); Cart.changed(); fechar(); this.medirTudo(); toast('Pedido aberto', { sub: 'No Painel do dono dá pra gerar as folhas', cart: true }); };
+    $('#shareCancelar').onclick = fechar;
+    if (!dlg.open) dlg.showModal();
+  },
+  medirTudo(){ Cart.proxies().forEach(i => { if (!i.res) medirImagem(i.key); }); }
+};
+window.addEventListener('hashchange', () => Compartilhar.abrirDoLink());
+
+/* =========================================================
+   6. CALCULADORA 3D (mesmas fórmulas da calculadora Trevo3DPrint do Gabriel)
+   custo = material + energia + depreciação + mão de obra + reserva de falha + manutenção + embalagem/outros
+   reserva de falha = (material + energia + depreciação + manutenção) × f / (1 − f)
+   preço mínimo/un = custo/un ÷ (1 − impostos − taxa marketplace)
+   preço B2B/B2C = custo/un × markup · lucro = preço − custo − preço × (impostos + taxa)
+   ========================================================= */
+const Calc = (() => {
+  const K_CFG = 'trevo-calc-cfg', K_PROJ = 'trevo-calc-proj', K_PROD = 'trevo-produtos3d';
+  const ler = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
+  const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const R = v => CONFIG.moeda(isFinite(v) ? v : 0);
+  const pct = v => (isFinite(v) ? v*100 : 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+  const num = id => { const v = parseFloat(($('#'+id).value || '').replace(',', '.')); return isFinite(v) ? v : 0; };
+  const fmtH = h => { const t = Math.round(h*60); return `${Math.floor(t/60)}h ${t%60}min`; };
+
+  // cadastros de exemplo (valores iguais aos exemplos da calculadora original, pra ele substituir)
+  let cfg = ler(K_CFG, null) || {
+    padroes: { tarifa: 0.95, hora: 30, mkB2B: 3, mkB2C: 5, falha: 0, imposto: 0, taxaMkt: 0 },
+    impressoras: [{ id: uid(), nome: 'Impressora de exemplo (FDM)', custo: 2000, vida: 5000, w: 150 }],
+    filamentos: [{ id: uid(), nome: 'PLA de exemplo', tipo: 'PLA', preco: 120 }, { id: uid(), nome: 'PETG de exemplo', tipo: 'PETG', preco: 140 }]
+  };
+  const salvarCfg = () => gravar(K_CFG, cfg);
+
+  let modo = 'peca', fils = [], editId = null;
+
+  function novoFil(f){ const base = f || cfg.filamentos[0] || { id:'', preco:0 }; return { ref: base.id || '', preco: base.preco || 0, g: 0 }; }
+
+  function preencherPadrao(){
+    const d = cfg.padroes, i = cfg.impressoras[0] || { custo:0, vida:0, w:0, id:'' };
+    editId = null; modo = 'peca'; fils = [novoFil()];
+    const set = (id, v) => { $('#'+id).value = v; };
+    set('cNome',''); set('cQtd',1); set('cObs','');
+    set('cImpCusto', i.custo); set('cImpVida', i.vida); set('cImpW', i.w);
+    set('cImpH',''); set('cImpM',''); set('cMoH',''); set('cMoM','');
+    set('cTarifa', d.tarifa); set('cHora', d.hora); set('cMkB2B', d.mkB2B); set('cMkB2C', d.mkB2C);
+    set('cFalha', d.falha || ''); set('cEmb',''); set('cOutros',''); set('cManut',''); set('cImposto', d.imposto || ''); set('cTaxaMkt', d.taxaMkt || ''); set('cTeste','');
+    optsImpressora(i.id);
+  }
+
+  function optsImpressora(sel){
+    $('#cImp').innerHTML = cfg.impressoras.map(i => `<option value="${esc(i.id)}" ${i.id===sel?'selected':''}>${esc(i.nome)} · ${R(i.custo)} · ${i.vida} h · ${i.w} W</option>`).join('') + `<option value="" ${!sel?'selected':''}>Outra (digitar)</option>`;
+  }
+
+  function renderFils(){
+    const porPeca = modo === 'peca';
+    $('#cFils').innerHTML = fils.map((f, k) => `<div class="fil" data-k="${k}">
+      <div class="cf"><label>Filamento ${k+1}</label><select data-f="ref">${cfg.filamentos.map(c => `<option value="${esc(c.id)}" ${c.id===f.ref?'selected':''}>${esc(c.nome)} (${esc(c.tipo)}) · ${R(c.preco)}/kg</option>`).join('')}<option value="" ${!f.ref?'selected':''}>Outro (digitar)</option></select></div>
+      <div class="cf"><label>Preço (R$/kg)</label><input data-f="preco" type="number" min="0" step="0.01" inputmode="decimal" value="${f.preco}"></div>
+      <div class="cf"><label>Usado ${porPeca?'(por peça)':'(lote)'} em g</label><input data-f="g" type="number" min="0" step="0.1" inputmode="decimal" value="${f.g || ''}" placeholder="0"></div>
+      ${fils.length > 1 ? `<button type="button" class="x-btn" data-rm="${k}" aria-label="Remover filamento ${k+1}">×</button>` : '<span></span>'}
+    </div>`).join('');
+    $('#cFilCount').textContent = `${fils.length}/13`;
+    $('#cAddFil').disabled = fils.length >= 13;
+  }
+
+  function calcular(){
+    const qtd = Math.max(1, Math.round(num('cQtd')));
+    const mult = modo === 'peca' ? qtd : 1;
+    const gramas = fils.reduce((s,f) => s + (+f.g||0), 0) * mult;
+    const material = fils.reduce((s,f) => s + (+f.g||0) * (+f.preco||0) / 1000, 0) * mult;
+    const horasImp = (num('cImpH') + num('cImpM')/60) * mult;
+    const kwh = horasImp * num('cImpW') / 1000;
+    const energia = kwh * num('cTarifa');
+    const depH = num('cImpVida') > 0 ? num('cImpCusto') / num('cImpVida') : 0;
+    const dep = horasImp * depH;
+    const horasMo = (num('cMoH') + num('cMoM')/60) * mult;
+    const mo = horasMo * num('cHora');
+    const manut = horasImp * num('cManut');
+    const f = Math.min(num('cFalha'), 95) / 100;
+    const falha = f > 0 ? (material + energia + dep + manut) * f / (1 - f) : 0;
+    const embOutros = num('cEmb') * qtd + num('cOutros');
+    const total = material + energia + dep + mo + falha + manut + embOutros;
+    const unit = total / qtd;
+    const taxas = Math.min(num('cImposto') + num('cTaxaMkt'), 95) / 100;
+    const minimo = unit / (1 - taxas);
+    const preco = mk => { const p = unit * mk, lucro = p - unit - p * taxas; return { p, lucro, margem: p > 0 ? lucro / p : 0, mk }; };
+    const teste = num('cTeste');
+    return { qtd, gramas, material, horasImp, kwh, energia, depH, dep, horasMo, mo, manut, falha, embOutros, total, unit, taxas, minimo,
+      b2b: preco(num('cMkB2B')), b2c: preco(num('cMkB2C')),
+      teste: teste > 0 ? { p: teste, lucro: teste - unit - teste * taxas } : null };
+  }
+
+  function render(){
+    if (!fils.length) preencherPadrao();
+    renderFils();
+    document.querySelectorAll('#cModo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.modo === modo));
+    const sufixo = modo === 'peca' ? '(por peça)' : '(lote inteiro)';
+    $('#lImpT').textContent = 'Tempo de impressão ' + sufixo; $('#lMoT').textContent = 'Tempo de trabalho ' + sufixo;
+    atualizar();
+  }
+
+  function atualizar(){
+    const c = calcular();
+    $('#cMatG').textContent = `${c.gramas.toLocaleString('pt-BR')} g`; $('#cMatV').textContent = R(c.material);
+    $('#cDepH').textContent = `Depreciação: ${R(c.depH)} por hora`;
+    $('#cKwh').textContent = `${c.kwh.toLocaleString('pt-BR', {maximumFractionDigits:2})} kWh`;
+    $('#cEnergia').textContent = R(c.energia); $('#cDep').textContent = R(c.dep);
+    $('#rTotal').textContent = R(c.total);
+    $('#rUnit').textContent = c.qtd > 1 ? `${R(c.unit)} por unidade · ${c.qtd} un.` : '';
+    $('#rResumo').textContent = `${fmtH(c.horasImp)} de impressão · ${c.gramas.toLocaleString('pt-BR')} g de filamento · ${c.kwh.toLocaleString('pt-BR',{maximumFractionDigits:2})} kWh`;
+    const partes = [['Material', c.material], ['Energia', c.energia], ['Depreciação', c.dep], ['Mão de obra', c.mo], ['Reserva p/ falhas', c.falha], ['Manutenção', c.manut], ['Embalagem / outros', c.embOutros]].filter(([n,v], i) => i < 4 || v > 0);
+    $('#rBars').innerHTML = partes.map(([n,v]) => `<div class="bar-row"><span>${n}</span><b>${R(v)}</b><i style="--w:${c.total ? (v/c.total*100).toFixed(1) : 0}%"></i></div>`).join('');
+    $('#rMin').innerHTML = `<b>Preço mínimo (ponto de equilíbrio): ${R(c.minimo)} por unidade${c.qtd > 1 ? ` · ${R(c.minimo*c.qtd)} no total` : ''}</b>Vendendo por menos que isso você tem prejuízo. ${c.taxas > 0 ? `Já inclui ${pct(c.taxas)} de impostos e taxas sobre a venda.` : 'Lucro zero, sem impostos ou taxas configurados.'}`;
+    const card = (t, x) => `<div class="mini" style="color:inherit;opacity:.8">${t} · markup ${String(x.mk).replace('.',',')}×</div><div class="v">${R(x.p)}</div><div class="mini" style="color:inherit;opacity:.8">por unidade${c.qtd > 1 ? ` · ${R(x.p*c.qtd)} no total` : ''}</div><div class="kv"><div>Lucro / un.<b class="${x.lucro >= 0 ? 'pos' : 'neg'}">${R(x.lucro)}</b></div><div>Margem<b class="${x.lucro >= 0 ? 'pos' : 'neg'}">${pct(x.margem)}</b></div></div>`;
+    $('#rB2B').innerHTML = card('Preço B2B', c.b2b); $('#rB2C').innerHTML = card('Preço B2C', c.b2c);
+    $('#cTesteRes').innerHTML = c.teste ? (c.teste.lucro >= 0
+      ? `<span class="pos">Lucro de ${R(c.teste.lucro)} por unidade (margem ${pct(c.teste.lucro / c.teste.p)})</span>`
+      : `<span class="neg">Prejuízo de ${R(-c.teste.lucro)} por unidade</span>`) : '';
+    return c;
+  }
+
+  /* ---------- estado do formulário <-> projeto salvo ---------- */
+  const CAMPOS = ['cNome','cQtd','cObs','cImpCusto','cImpVida','cImpW','cImpH','cImpM','cTarifa','cMoH','cMoM','cHora','cMkB2B','cMkB2C','cFalha','cEmb','cOutros','cManut','cImposto','cTaxaMkt','cTeste'];
+  function estado(){ const o = { modo, fils: fils.map(f => ({...f})), imp: $('#cImp').value }; CAMPOS.forEach(id => o[id] = $('#'+id).value); return o; }
+  function carregar(p){
+    editId = p.id; modo = p.dados.modo; fils = p.dados.fils.map(f => ({...f}));
+    CAMPOS.forEach(id => { $('#'+id).value = p.dados[id] ?? ''; });
+    optsImpressora(p.dados.imp); render();
+  }
+
+  function salvarProjeto(){
+    const c = atualizar(), nome = $('#cNome').value.trim() || 'Projeto sem nome';
+    const lista = ler(K_PROJ, []), agora = Date.now();
+    const p = { id: editId || uid(), nome, t: agora, dados: estado(),
+      resumo: { qtd: c.qtd, horas: c.horasImp, total: c.total, unit: c.unit, minimo: c.minimo, b2b: c.b2b.p, b2c: c.b2c.p, teste: c.teste ? c.teste.p : null } };
+    const i = lista.findIndex(x => x.id === p.id);
+    if (i >= 0) lista[i] = p; else lista.unshift(p);
+    gravar(K_PROJ, lista); editId = p.id; $('#cNome').value = nome;
+    toast('Projeto salvo', { sub: nome });
+    return p;
+  }
+
+  function usarNaLoja(){
+    const p = salvarProjeto(), prods = ler(K_PROD, []);
+    const prod = { id: 'calc-' + p.id, name: p.nome, price: Math.round(p.resumo.b2c * 100) / 100, variants: ['Padrão'] };
+    const i = prods.findIndex(x => x.id === prod.id);
+    if (i >= 0) prods[i] = prod; else prods.unshift(prod);
+    gravar(K_PROD, prods); carregarProdutos(); render3D();
+    toast('Produto atualizado na loja', { sub: `${p.nome} · ${R(prod.price)} (preço B2C)` });
+  }
+
+  function orcamento(){
+    const c = atualizar(), nome = $('#cNome').value.trim() || 'Peça em impressão 3D', obs = $('#cObs').value.trim();
+    const data = new Date().toLocaleDateString('pt-BR');
+    const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Orçamento · ${esc(nome)}</title>
+      <style>body{font:15px/1.5 system-ui,Arial,sans-serif;color:#141414;max-width:720px;margin:40px auto;padding:0 24px}h1{font-size:28px;margin:0}table{width:100%;border-collapse:collapse;margin:24px 0}td,th{padding:10px 0;border-bottom:1px solid #ddd;text-align:left}td:last-child,th:last-child{text-align:right}.tot{font-size:20px;font-weight:800}.muted{color:#666;font-size:13px}@media print{button{display:none}}</style></head><body>
+      <p class="muted">TREVO · Impressão 3D · ${data}</p><h1>Orçamento</h1>
+      <table><tr><th>Item</th><th>Qtd.</th><th>Valor unit.</th><th>Total</th></tr>
+      <tr><td>${esc(nome)}${obs ? `<br><span class="muted">${esc(obs)}</span>` : ''}</td><td>${c.qtd}</td><td>${R(c.b2c.p)}</td><td>${R(c.b2c.p*c.qtd)}</td></tr></table>
+      <p class="tot">Total: ${R(c.b2c.p*c.qtd)}</p>
+      <p class="muted">Material: ${c.gramas.toLocaleString('pt-BR')} g · Tempo de impressão: ${fmtH(c.horasImp)}. Condições de pagamento e prazo: <b>pendente</b>.</p>
+      <button onclick="print()" style="margin-top:20px;padding:12px 20px;border-radius:999px;border:0;background:#141414;color:#fff;font-weight:700">Salvar em PDF / imprimir</button>
+      </body></html>`;
+    const w = window.open('', '_blank');
+    if (!w){ toast('O navegador bloqueou a janela do orçamento', { sub: 'Libere pop-ups pra este site' }); return; }
+    w.document.write(html); w.document.close();
+  }
+
+  /* ---------- projetos ---------- */
+  function renderProjetos(){
+    const lista = ler(K_PROJ, []), q = ($('#pBusca').value || '').toLowerCase();
+    const horas = lista.reduce((s,p) => s + (p.resumo.horas || 0), 0);
+    const receita = lista.reduce((s,p) => s + p.resumo.b2c * p.resumo.qtd, 0);
+    const risco = lista.filter(p => p.resumo.teste != null && p.resumo.teste < p.resumo.minimo).length;
+    $('#pKpis').innerHTML = [[lista.length, 'Projetos salvos'], [fmtH(horas), 'Horas de impressão'], [R(receita), 'Receita B2C potencial'], [risco, 'Com risco de prejuízo']]
+      .map(([v,t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join('');
+    const vis = lista.filter(p => p.nome.toLowerCase().includes(q));
+    $('#pLista').innerHTML = vis.length ? vis.map(p => `<div class="item">
+        <div><h4>${esc(p.nome)}</h4><p>${p.resumo.qtd} un. · custo ${R(p.resumo.unit)}/un. · B2C ${R(p.resumo.b2c)}</p><p>${new Date(p.t).toLocaleDateString('pt-BR')}${p.resumo.teste != null && p.resumo.teste < p.resumo.minimo ? ' · <span class="neg">preço testado abaixo do mínimo</span>' : ''}</p></div>
+        <div class="row-act"><button type="button" data-abrir="${esc(p.id)}">Abrir</button><button type="button" data-apagar="${esc(p.id)}">Apagar</button></div>
+      </div>`).join('') : `<p class="hint">${lista.length ? 'Nenhum projeto com esse nome.' : 'Nenhum projeto salvo ainda. Faça um cálculo na aba Calculadora 3D e clique em Salvar projeto.'}</p>`;
+  }
+
+  /* ---------- cadastros ---------- */
+  const PAD = { dTarifa:'tarifa', dHora:'hora', dMkB2B:'mkB2B', dMkB2C:'mkB2C', dFalha:'falha', dImposto:'imposto', dTaxaMkt:'taxaMkt' };
+  let editImp = null, editFil = null;
+  function renderCadastros(){
+    Object.entries(PAD).forEach(([id,k]) => $('#'+id).value = cfg.padroes[k]);
+    $('#iLista').innerHTML = cfg.impressoras.map(i => `<div class="item"><div><h4>${esc(i.nome)}</h4><p>${R(i.custo)} · ${i.vida} h · ${i.w} W</p><p>Depreciação ${R(i.vida ? i.custo/i.vida : 0)}/h</p></div><div class="row-act"><button type="button" data-ed-imp="${esc(i.id)}">Editar</button><button type="button" data-rm-imp="${esc(i.id)}">Apagar</button></div></div>`).join('') || '<p class="hint">Nenhuma impressora.</p>';
+    $('#fLista').innerHTML = cfg.filamentos.map(f => `<div class="item"><div><h4>${esc(f.nome)}</h4><p>${esc(f.tipo)} · ${R(f.preco)}/kg · ${R(f.preco/1000)}/g</p></div><div class="row-act"><button type="button" data-ed-fil="${esc(f.id)}">Editar</button><button type="button" data-rm-fil="${esc(f.id)}">Apagar</button></div></div>`).join('') || '<p class="hint">Nenhum filamento.</p>';
+  }
+  function abrirForm(tipo, obj){
+    if (tipo === 'imp'){ editImp = obj ? obj.id : null; $('#iForm').hidden = false; $('#iNome').value = obj?.nome || ''; $('#iCusto').value = obj?.custo ?? ''; $('#iVida').value = obj?.vida ?? ''; $('#iW').value = obj?.w ?? ''; $('#iNome').focus(); }
+    else { editFil = obj ? obj.id : null; $('#fForm').hidden = false; $('#fNome').value = obj?.nome || ''; $('#fTipo').value = obj?.tipo || ''; $('#fPreco').value = obj?.preco ?? ''; $('#fNome').focus(); }
+  }
+
+  /* ---------- eventos ---------- */
+  const painel = document.querySelector('[data-panel="calc"].adm-panel');
+  painel.addEventListener('input', e => {
+    const fil = e.target.closest('.fil');
+    if (fil){
+      const k = +fil.dataset.k, campo = e.target.dataset.f;
+      if (campo === 'ref'){ const c = cfg.filamentos.find(x => x.id === e.target.value); fils[k].ref = e.target.value; if (c){ fils[k].preco = c.preco; fil.querySelector('[data-f="preco"]').value = c.preco; } }
+      else if (campo) fils[k][campo] = parseFloat(e.target.value) || 0;
+    }
+    if (e.target.id === 'cImp'){ const i = cfg.impressoras.find(x => x.id === e.target.value); if (i){ $('#cImpCusto').value = i.custo; $('#cImpVida').value = i.vida; $('#cImpW').value = i.w; } }
+    atualizar();
+  });
+  painel.addEventListener('change', e => { if (e.target.matches('select')) painel.dispatchEvent(new Event('input', { bubbles:true })) || null; });
+  $('#cModo').addEventListener('click', e => { const b = e.target.closest('[data-modo]'); if (b){ modo = b.dataset.modo; render(); } });
+  $('#cAddFil').onclick = () => { if (fils.length < 13){ fils.push(novoFil()); renderFils(); atualizar(); } };
+  $('#cFils').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b){ fils.splice(+b.dataset.rm, 1); renderFils(); atualizar(); } });
+  $('#cSalvar').onclick = salvarProjeto;
+  $('#cLoja').onclick = usarNaLoja;
+  $('#cOrc').onclick = orcamento;
+  $('#cNovo').onclick = () => { preencherPadrao(); render(); };
+
+  $('#pBusca').addEventListener('input', renderProjetos);
+  $('#pLista').addEventListener('click', e => {
+    const a = e.target.closest('[data-abrir]'), d = e.target.closest('[data-apagar]');
+    const lista = ler(K_PROJ, []);
+    if (a){ const p = lista.find(x => x.id === a.dataset.abrir); if (p){ carregar(p); abaPainel('calc'); } }
+    if (d){ const p = lista.find(x => x.id === d.dataset.apagar); if (p && confirmarApagar(p.nome)){ gravar(K_PROJ, lista.filter(x => x.id !== p.id)); renderProjetos(); } }
+  });
+  function confirmarApagar(nome){ try { return window.confirm(`Apagar "${nome}"?`); } catch(e){ return true; } }
+
+  $('#dSalvar').onclick = () => { Object.entries(PAD).forEach(([id,k]) => cfg.padroes[k] = num(id)); salvarCfg(); toast('Padrões salvos'); };
+  $('#iNova').onclick = () => abrirForm('imp');
+  $('#fNovo').onclick = () => abrirForm('fil');
+  $('#iCancelar').onclick = () => { $('#iForm').hidden = true; };
+  $('#fCancelar').onclick = () => { $('#fForm').hidden = true; };
+  $('#iSalvar').onclick = () => {
+    const o = { id: editImp || uid(), nome: $('#iNome').value.trim() || 'Impressora', custo: num('iCusto'), vida: num('iVida') || 1, w: num('iW') };
+    const i = cfg.impressoras.findIndex(x => x.id === o.id); if (i >= 0) cfg.impressoras[i] = o; else cfg.impressoras.push(o);
+    salvarCfg(); $('#iForm').hidden = true; renderCadastros(); optsImpressora($('#cImp').value); toast('Impressora salva');
+  };
+  $('#fSalvar').onclick = () => {
+    const o = { id: editFil || uid(), nome: $('#fNome').value.trim() || 'Filamento', tipo: $('#fTipo').value.trim() || '-', preco: num('fPreco') };
+    const i = cfg.filamentos.findIndex(x => x.id === o.id); if (i >= 0) cfg.filamentos[i] = o; else cfg.filamentos.push(o);
+    salvarCfg(); $('#fForm').hidden = true; renderCadastros(); toast('Filamento salvo');
+  };
+  document.querySelector('[data-panel="cadastros"].adm-panel').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.edImp) abrirForm('imp', cfg.impressoras.find(x => x.id === b.dataset.edImp));
+    if (b.dataset.edFil) abrirForm('fil', cfg.filamentos.find(x => x.id === b.dataset.edFil));
+    if (b.dataset.rmImp && confirmarApagar('esta impressora')){ cfg.impressoras = cfg.impressoras.filter(x => x.id !== b.dataset.rmImp); salvarCfg(); renderCadastros(); }
+    if (b.dataset.rmFil && confirmarApagar('este filamento')){ cfg.filamentos = cfg.filamentos.filter(x => x.id !== b.dataset.rmFil); salvarCfg(); renderCadastros(); }
+  });
+
+  return { render, renderProjetos, renderCadastros, calcular, atualizar, _set: (m, f) => { modo = m; fils = f; } };
+})();
+
 /* início */
+GAMES.onepiece.load().catch(()=>{}); // começa já, em paralelo com o resto da página
 Cart.load(); renderCart();
 Cart.proxies().forEach(i => { if (!i.printUrl) i.printUrl = i.img; if (!i.res) medirImagem(i.key); }); renderTabs(); render3D(); runSearch();
 if (location.hash === '#dono') $('#openAdmin').click();
+Compartilhar.abrirDoLink();
+if (location.hash === '#calculadora'){ $('#openAdmin').click(); abaPainel('calc'); }
 </script>
 </body>
 </html>
