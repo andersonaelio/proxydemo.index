@@ -719,7 +719,9 @@ function agrupar(cards){
   cards.forEach(c => {
     const k = c.grupo || c.id;
     if (!m.has(k)) m.set(k, { k, vs: [] });
-    const g = m.get(k); if (!g.vs.some(v => v.id === c.id)) g.vs.push(c);
+    // reimpressão com a mesma imagem não é arte nova (o Riftbound lista a mesma carta uma vez por coleção)
+    const img = u => String(u || '').split('?')[0];
+    const g = m.get(k); if (!g.vs.some(v => v.id === c.id || img(v.printUrl || v.img) === img(c.printUrl || c.img))) g.vs.push(c);
   });
   const gs = [...m.values()];
   gs.forEach(g => { g.vs = g.vs.map((v, i) => [v, i]).sort((a, b) => ((a[0].ordem || 0) - (b[0].ordem || 0)) || a[1] - b[1]).map(x => x[0]); });
@@ -890,7 +892,13 @@ const GAMES = {
     norm(c){
       const img = (c.media && c.media.image_url) || '';
       const land = c.orientation === 'landscape';
-      return { id: c.id, name: c.name, code: c.riftbound_id || c.public_code || '', set: (c.set && (c.set.label || c.set.set_id)) || '', img, imgLarge: img, printUrl: img, land, grupo: 'n:' + (c.name || '').toLowerCase() };
+      // as alt arts vêm com o tipo no nome: "Jinx - Rebel (Alternate Art)", "(Overnumbered)", "(Signature)"
+      const m = (c.name || '').match(/^(.*?)\s*\((Alternate Art|Overnumbered|Signature|Showcase|Promo)\)\s*$/i);
+      const base = (m ? m[1] : c.name || '').replace(/,\s*/g, ' - ').toLowerCase();
+      const tipo = m ? m[2].toLowerCase() : '';
+      const rot = { 'alternate art': ['Arte alternativa', 1], 'overnumbered': ['Overnumbered', 2], 'signature': ['Assinada', 3], 'showcase': ['Showcase', 2], 'promo': ['Promo', 3] }[tipo] || ['Normal', 0];
+      return { id: c.id, name: c.name, code: c.riftbound_id || c.public_code || '', set: (c.set && (c.set.label || c.set.set_id)) || '', img, imgLarge: img, printUrl: img, land,
+        grupo: 'n:' + base, label: rot[0], ordem: rot[1] };
     },
     items(data){ return Array.isArray(data) ? data : (data && (data.items || data.data || data.results)) || []; },
     async search(q, page){
